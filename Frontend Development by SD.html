@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontend Development by SD</title>
+<meta name="claude:search" content="A self-study website for beginner web development. Pick a lesson on CSS, layout, responsive design or JavaScript, read short explanations, and edit live code in Try it boxes. A searchable Quick Reference has HTML, CSS and JavaScript cheat sheets in numbered topics. Light theme with a blue accent; also called a coding tutorial or cheat sheet site.">
+<style>:root{--bg:#f5f8fd;--card:#fff;--line:#d9e2f1;--ink:#1e293b;--mute:#5b6b85;--blue:#2563eb;--blue2:#dbe8ff;--code:#f1f5f9;--tipbg:#fff7d6;--tipline:#f0d36a;--ok:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,"Segoe UI",system-ui,Arial,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--blue)}
+code,pre,textarea,.mono{font-family:"Courier New",ui-monospace,monospace}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:10px 22px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;color:var(--blue);text-decoration:none;margin-right:auto}
+.brand small{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:8px;font-weight:600}
+nav a:hover,nav a.on{background:var(--blue2);color:var(--blue)}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+h1{font-size:34px;margin:8px 0 6px}
+h2{font-size:24px;margin:28px 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+.lead{font-size:19px;color:var(--mute);margin:0 0 18px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:6px}
+.crumbs a{text-decoration:none}
+.search{display:flex;gap:8px;margin:14px 0 20px}
+.search input{flex:1;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;outline:none}
+.search input:focus{border-color:var(--blue)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(30,60,120,.05)}
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(37,99,235,.15)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-right:10px;flex:none}
+.cardhead{display:flex;align-items:center;margin-bottom:6px}
+.cardhead h3{margin:0}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:1px 9px;margin-left:8px;vertical-align:middle;font-weight:600}
+.tag.nt{background:#ece6ff;color:#5b3fc4}
+.tag.cnt{background:var(--blue2);color:var(--blue)}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
+.pill:hover{border-color:var(--blue);color:var(--blue)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:10px 0 0}
+.tabs a{padding:9px 18px;text-decoration:none;color:var(--mute);font-weight:700;border-radius:10px 10px 0 0}
+.tabs a.on{background:var(--blue);color:#fff}
+.sec{margin:26px 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.topiclist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.t-row{display:flex;align-items:center}
+pre.code{background:var(--code);color:#0f172a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;margin:10px 0;font-size:15px;line-height:1.45;white-space:pre}
+code.in{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.93em}
+.label{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin:16px 0 4px}
+.tip{background:var(--tipbg);border:1px solid var(--tipline);border-radius:12px;padding:12px 16px;margin:16px 0}
+.tip b.h{display:block;margin-bottom:4px}
+.tip ul{margin:4px 0 0 18px;padding:0}
+.links a{display:inline-block;margin:4px 10px 4px 0}
+.page{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.page ul,.page ol{margin:6px 0 6px 22px;padding:0}
+.page li{margin:3px 0}
+.page table{border-collapse:collapse;margin:10px 0}
+.page td,.page th{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.page th{background:var(--blue2)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:9px;padding:7px 16px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.sm{padding:4px 12px;font-size:14px}
+/* try box */
+.try{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0;overflow:hidden}
+.try .bar{display:flex;align-items:center;gap:8px;background:#eaf1ff;padding:6px 10px;font-size:14px;flex-wrap:wrap}
+.try .bar b{color:var(--blue);margin-right:auto}
+.try .bar input.pa{font:inherit;font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;width:120px}
+.try textarea{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--code);color:#0f172a;padding:10px 12px;font-size:14.5px;line-height:1.45;resize:vertical;min-height:70px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+.try .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.try .res{padding:8px 10px 10px;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.try .res .pv{flex:1 1 auto}
+.try .res .hint{font-size:12px;color:var(--mute);margin-bottom:4px}
+.pv{resize:both;overflow:hidden;width:100%;max-width:100%;min-width:180px;height:170px;min-height:60px;border:1px dashed #b9c8e4;border-radius:8px;background:#fff}
+.pv iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.con{background:#0f172a;color:#e2e8f0;font-size:13.5px;border-radius:8px;margin-top:8px;padding:6px 10px;display:none;max-height:150px;overflow:auto}
+.con div{padding:1px 0;white-space:pre-wrap;word-break:break-word}
+.con .alert,.con .prompt,.con .confirm{color:#fde68a}
+.con .error{color:#fca5a5}.con .warn{color:#fcd34d}
+.con .k{color:#94a3b8;margin-right:6px}
+.item{display:flex;flex-direction:column}
+.item h3{display:flex;align-items:center;flex-wrap:wrap}
+.item .syn{margin:4px 0 2px;font-size:14.5px}
+.group{margin:30px 0 8px;display:flex;align-items:center}
+.group h2{margin:0}
+.res-list a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0;text-decoration:none;color:var(--ink)}
+.res-list a:hover{border-color:var(--blue)}
+.res-list small{color:var(--mute)}
+.refgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(max-width:560px){.refgrid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}h1{font-size:28px}main{padding:14px 12px 60px}.page{padding:16px}}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 10px}
+
+.tag.ok{background:#dcfce7;color:#166534}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:0 0 10px}
+.seg button{font:inherit;font-size:15px;font-weight:600;border:0;background:#fff;color:var(--mute);padding:6px 16px;cursor:pointer}
+.seg button.on{background:var(--blue);color:#fff}
+
+/* VS Code colors */
+:root{--vbg:#ffffff;--vfg:#000000;--vln:#6e7681;--vbd:#d9e2f1;--t-tag:#800000;--t-attr:#e50000;--t-val:#0000ff;--t-com:#008000;--t-sel:#800000;--t-prop:#e50000;--t-num:#098658;--t-str:#a31515;--t-kw:#0000ff;--t-ctl:#af00db;--t-fn:#795e26;--t-var:#001080;--t-pun:#800000;--t-at:#af00db;--t-kwv:#0451a5;--vsel:rgba(173,214,255,.6)}
+[data-theme=dark]{--vbg:#1e1e1e;--vfg:#d4d4d4;--vln:#858585;--vbd:#3c3c3c;--t-tag:#569cd6;--t-attr:#9cdcfe;--t-val:#ce9178;--t-com:#6a9955;--t-sel:#d7ba7d;--t-prop:#9cdcfe;--t-num:#b5cea8;--t-str:#ce9178;--t-kw:#569cd6;--t-ctl:#c586c0;--t-fn:#dcdcaa;--t-var:#9cdcfe;--t-pun:#808080;--t-at:#c586c0;--t-kwv:#ce9178;--vsel:rgba(38,79,120,.9)}
+.t-tag{color:var(--t-tag)}.t-attr{color:var(--t-attr)}.t-val{color:var(--t-val)}.t-com{color:var(--t-com);font-style:normal}.t-sel{color:var(--t-sel)}.t-prop{color:var(--t-prop)}.t-num{color:var(--t-num)}.t-str{color:var(--t-str)}.t-kw{color:var(--t-kw)}.t-ctl{color:var(--t-ctl)}.t-fn{color:var(--t-fn)}.t-var{color:var(--t-var)}.t-pun{color:var(--t-pun)}.t-at{color:var(--t-at)}.t-kwv{color:var(--t-kwv)}
+pre.code.vsc{background:var(--vbg);color:var(--vfg);border-color:var(--vbd)}
+nav button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+nav button:hover{border-color:var(--blue);color:var(--blue)}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.try .ed{display:flex;background:var(--vbg);min-width:0;font-family:"Courier New",ui-monospace,monospace;font-size:14.5px;line-height:21px}
+.ed .gut{flex:none;padding:10px 10px 10px 12px;text-align:right;color:var(--vln);white-space:pre;user-select:none;min-width:40px;border-right:1px solid var(--vbd)}
+.ed .edbody{position:relative;flex:1;min-width:0;overflow:hidden}
+.ed pre.hl{position:absolute;left:0;top:0;margin:0;padding:10px 12px;font:inherit;line-height:inherit;color:var(--vfg);white-space:pre;pointer-events:none;overflow:visible}
+.ed pre.hl code{display:block;font:inherit;will-change:transform}
+.try .ed textarea{position:relative;display:block;width:100%;min-height:0;margin:0;padding:10px 12px;border:0;background:transparent;color:transparent;caret-color:var(--vfg);font:inherit;line-height:inherit;resize:none;white-space:pre;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;outline:none;tab-size:2}
+.try .ed textarea::selection{background:var(--vsel);color:transparent}
+.group{scroll-margin-top:80px}
+
+@media(max-width:820px){.try .split{grid-template-columns:1fr}.try .res{border-left:0;border-top:1px solid var(--line)}.try .res .pv{flex:none}}
+</style></head><body>
+<header class="top"><a class="brand" href="#">Frontend Development by SD<small>self-study</small></a>
+<nav><a href="#" data-n="home">Home</a><a href="#ref-css" data-n="ref">Quick Reference</a><button id="themeBtn" type="button" title="Switch the code colors">Code colors: Light</button></nav></header>
+<main id="app"></main>
+<footer>Frontend Development by SD. Read, try, change the code, try again.</footer>
+<script>
+window.LESSONS=[];window.REF={html:[],css:[],js:[]};
+LESSONS.push({n:1,title:'CSS Basics',blurb:'What CSS is, how to write a rule, three ways to add it, selectors, colors, fonts and units.',topics:[
+{id:'what-css',t:'What CSS does',sub:'HTML is the bones, CSS is the clothes',kw:'style design look',
+p:['<b>HTML</b> builds the page: headings, paragraphs, images. <b>CSS</b> (Cascading Style Sheets) decides how it looks: colors, fonts, sizes and space.','Think of HTML as a house and CSS as the paint and furniture. The house is the same, the look changes.'],
+try:`<h1>Hello Sah</h1>
+<p>This page has no CSS yet.</p>
+<style>
+h1 { color: royalblue; }
+p { background-color: lightyellow; }
+</style>`,
+tips:['Delete the whole <code class="in">&lt;style&gt;</code> part and press Run to see the page without CSS.','Change <code class="in">royalblue</code> to <code class="in">tomato</code> and run again.'],
+links:[['MDN: What is CSS?','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS'],['W3Schools: CSS Introduction','https://www.w3schools.com/css/css_intro.asp']]},
+{id:'rule',t:'The CSS rule',sub:'selector, property, value',kw:'declaration syntax semicolon',
+p:['A CSS rule has two parts: the <b>selector</b> (who to style) and the <b>declarations</b> (how to style).','Each declaration is a <b>property</b> (what to change) and a <b>value</b> (the new setting), joined by a colon and ended with a semicolon.'],
+code:`selector {
+  property: value;
+  property: value;
+}`,
+try:`<p>Hi Sah, this is Jack's page.</p>
+<style>
+p {
+  color: darkgreen;
+  font-size: 22px;
+}
+</style>`,
+tips:['Forget the semicolon and the next line may stop working. Always end a declaration with <code class="in">;</code>.','Write one declaration per line. It is easier to read and fix.'],
+links:[['MDN: CSS syntax','https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_syntax/Syntax'],['W3Schools: CSS Syntax','https://www.w3schools.com/css/css_syntax.asp']]},
+{id:'add-css',t:'3 ways to add CSS',sub:'inline, internal, external',kw:'style tag link stylesheet',
+p:['<b>Inline</b>: the <code class="in">style</code> attribute on one tag. Good only for a quick test.','<b>Internal</b>: a <code class="in">&lt;style&gt;</code> tag inside <code class="in">&lt;head&gt;</code>. Good for one page.','<b>External</b>: a separate <code class="in">.css</code> file connected with <code class="in">&lt;link&gt;</code>. This is the best way, because many pages can share one file.'],
+code:`<!-- 1. inline -->
+<p style="color: red;">Hello</p>
+
+<!-- 2. internal (in the head) -->
+<style>
+  p { color: red; }
+</style>
+
+<!-- 3. external (in the head) -->
+<link rel="stylesheet" href="style.css">`,
+try:`<p style="color: crimson;">Inline: only this paragraph.</p>
+<p>Internal: styled by the style tag.</p>
+<style>
+p { font-size: 20px; }
+</style>`,
+tips:['An external file cannot run in this small box, but the link line above is exactly what you write in your project.','If two ways disagree, the one closest to the tag wins: inline beats internal and external.'],
+links:[['MDN: How to add CSS','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Getting_started'],['W3Schools: How To Add CSS','https://www.w3schools.com/css/css_howto.asp']]},
+{id:'selectors',t:'Selectors: tag, class, id',sub:'choose who to style',kw:'element dot hash',
+p:['A <b>tag selector</b> styles every tag of that name: <code class="in">p { }</code>.','A <b>class selector</b> starts with a dot and styles every tag with that class: <code class="in">.card { }</code>. Many tags can share one class.','An <b>id selector</b> starts with a hash and styles one special tag: <code class="in">#title { }</code>. An id must be used only once per page.'],
+code:`p { color: gray; }        /* all p tags */
+.note { color: red; }     /* class="note" */
+#title { color: blue; }   /* id="title" */`,
+try:`<h1 id="title">Sah's page</h1>
+<p>Normal paragraph.</p>
+<p class="note">Note for Jack.</p>
+<p class="note">Another note.</p>
+<style>
+p { color: gray; }
+.note { color: crimson; font-weight: bold; }
+#title { color: royalblue; }
+</style>`,
+tips:['In HTML you write <code class="in">class="note"</code> with no dot. The dot is only in CSS.','Use classes most of the time. Use an id only when something is truly one of a kind.'],
+links:[['MDN: Selectors','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors'],['W3Schools: CSS Selectors','https://www.w3schools.com/css/css_selectors.asp']]},
+{id:'colors',t:'Colors',sub:'names, hex and rgb',kw:'color background-color hex rgb',
+p:['Two properties: <code class="in">color</code> changes the text, <code class="in">background-color</code> changes the background.','You can write a color three ways: a <b>name</b> (<code class="in">tomato</code>), a <b>hex</b> code (<code class="in">#ff6347</code>) or <b>rgb</b> (<code class="in">rgb(255, 99, 71)</code>). They can all make the same color.'],
+code:`color: tomato;
+color: #ff6347;
+color: rgb(255, 99, 71);
+background-color: lightyellow;`,
+try:`<p class="a">Name: tomato</p>
+<p class="b">Hex: #2563eb</p>
+<p class="c">RGB: rgb(15, 118, 110)</p>
+<style>
+.a { color: tomato; background-color: lightyellow; }
+.b { color: #2563eb; }
+.c { color: rgb(15, 118, 110); }
+</style>`,
+tips:['Hex has 6 digits after # : two for red, two for green, two for blue.','Need a color? Try the Color Hunt or Coolors websites, or the color picker in Chrome DevTools.'],
+links:[['MDN: color','https://developer.mozilla.org/en-US/docs/Web/CSS/color'],['W3Schools: CSS Colors','https://www.w3schools.com/css/css_colors.asp']]},
+{id:'fonts',t:'Fonts',sub:'family, size, weight, style',kw:'font-family font-size font-weight font-style serif sans-serif monospace',
+p:['<code class="in">font-family</code> picks the font. Write a backup list; the last one should be a generic family: <b>serif</b>, <b>sans-serif</b> or <b>monospace</b>.','<code class="in">font-size</code> sets the size, <code class="in">font-weight</code> makes text thin or bold, and <code class="in">font-style</code> makes it italic.'],
+code:`font-family: Arial, sans-serif;
+font-size: 24px;
+font-weight: bold;
+font-style: italic;`,
+try:`<p class="s">Serif text (like a book)</p>
+<p class="n">Sans-serif text (clean)</p>
+<p class="m">Monospace text (like code)</p>
+<style>
+.s { font-family: Georgia, serif; font-size: 22px; }
+.n { font-family: Arial, sans-serif; font-weight: bold; }
+.m { font-family: "Courier New", monospace; font-style: italic; }
+</style>`,
+tips:['If a font name has spaces, put it in quotes: <code class="in">"Courier New"</code>.','Want more fonts? See "Adding Google Fonts" in Lesson 2.'],
+links:[['MDN: font-family','https://developer.mozilla.org/en-US/docs/Web/CSS/font-family'],['W3Schools: CSS Fonts','https://www.w3schools.com/css/css_font.asp']]},
+{id:'units',t:'Units: px and rem',sub:'how big is big?',kw:'size pixel em',
+p:['<b>px</b> (pixel) is a fixed size. <b>rem</b> is a size based on the page font size (normally 16px), so <code class="in">2rem</code> is 32px.','rem is friendly: if a user makes their browser text bigger, rem sizes grow too.'],
+code:`font-size: 20px;
+font-size: 1.5rem;   /* 1.5 x 16px = 24px */`,
+try:`<p class="a">20px text</p>
+<p class="b">1.5rem text</p>
+<p class="c">2rem text</p>
+<style>
+.a { font-size: 20px; }
+.b { font-size: 1.5rem; }
+.c { font-size: 2rem; }
+</style>`,
+tips:['Use <code class="in">px</code> for small fixed things like borders, and <code class="in">rem</code> for text sizes.'],
+links:[['MDN: CSS values and units','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units'],['W3Schools: CSS Units','https://www.w3schools.com/css/css_units.asp']]},
+{id:'boilerplate',t:'The HTML starter page',sub:'boilerplate you copy every time',kw:'doctype head body meta charset',
+p:['Every page starts with the same lines. In VS Code, type <code class="in">!</code> and press Tab to write them for you.'],
+code:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Hello Sah</h1>
+</body>
+</html>`,
+try:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My page</title>
+  <style>
+    h1 { color: royalblue; }
+  </style>
+</head>
+<body>
+  <h1>Hello Sah</h1>
+  <p>Jack, this is the starter page.</p>
+</body>
+</html>`,
+tips:['The <code class="in">head</code> holds settings (title, CSS link). The <code class="in">body</code> holds what people see.'],
+links:[['MDN: HTML document structure','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata']]},
+{id:'devtools',t:'Chrome DevTools',sub:'see and test CSS live',kw:'inspect developer tools f12',
+p:['Right-click any page and choose <b>Inspect</b> (or press F12). The <b>Elements</b> tab shows the HTML and the <b>Styles</b> panel shows the CSS of the chosen tag.','You can change a value there and see the page change at once. Nothing is saved, so it is a safe place to experiment.'],
+tips:['Click the small color square in the Styles panel to open a color picker.','When your CSS does not work, a line with a strike-through in Styles shows what lost the fight.','Try it on this page: right-click a Try it box result and choose Inspect.'],
+links:[['Chrome DevTools: HTML and CSS','https://developer.chrome.com/docs/devtools/css']]}
+]});
+
+LESSONS.push({n:2,title:'Box Model',blurb:'Every tag is a box. Learn padding, border and margin, then move boxes with positioning and add fonts and icons.',topics:[
+{sec:'The Box Model',id:'layers',t:'The 4 layers of a box',sub:'content, padding, border, margin',kw:'box model',
+p:['Every HTML tag is a rectangular box. A box has four layers, from the inside out:','<ol><li><b>Content</b>: the text or image.</li><li><b>Padding</b>: space between content and border (inside).</li><li><b>Border</b>: the line around the padding.</li><li><b>Margin</b>: space outside the border, between this box and others.</li></ol>','Analogy: a photo in a frame. The photo is the content, the white card around it is padding, the frame is the border, and the gap on the wall is the margin.'],
+code:`.box {
+  padding: 20px;
+  border: 4px solid royalblue;
+  margin: 30px;
+}`,
+try:`<div class="box">Sah's box</div>
+<style>
+.box {
+  background: lightyellow;
+  padding: 20px;
+  border: 4px solid royalblue;
+  margin: 30px;
+}
+</style>`,h:180,
+tips:['Open DevTools, inspect the box and hover over the colored diagram in the Computed tab. It shows all four layers with numbers.','Padding takes the background color. Margin never does.'],
+links:[['MDN: The box model','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model'],['W3Schools: CSS Box Model','https://www.w3schools.com/css/css_boxmodel.asp']]},
+{sec:'The Box Model',id:'padding',t:'Padding',sub:'space inside the border',kw:'padding-top padding-left',
+p:['<code class="in">padding</code> adds space between the content and the border. One value sets all sides. Two values mean top/bottom then left/right. Four values go clockwise: top, right, bottom, left.'],
+code:`padding: 10px;                 /* all 4 sides */
+padding: 10px 30px;            /* top+bottom  left+right */
+padding: 5px 10px 15px 20px;   /* top right bottom left */
+padding-left: 40px;            /* one side */`,
+try:`<p class="a">padding: 10px</p>
+<p class="b">padding: 10px 40px</p>
+<p class="c">padding-left: 60px</p>
+<style>
+p { background: #dbe8ff; }
+.a { padding: 10px; }
+.b { padding: 10px 40px; }
+.c { padding-left: 60px; }
+</style>`,
+tips:['Remember the clockwise order with the word TRouBLe: Top, Right, Bottom, Left.'],
+links:[['MDN: padding','https://developer.mozilla.org/en-US/docs/Web/CSS/padding'],['W3Schools: CSS Padding','https://www.w3schools.com/css/css_padding.asp']]},
+{sec:'The Box Model',id:'border',t:'Border',sub:'width, style, color',kw:'border-width border-style border-color border-radius solid dashed',
+p:['A border needs three things: <b>width</b>, <b>style</b> and <b>color</b>. The short way writes all three in one line. <code class="in">border-radius</code> makes the corners round.'],
+code:`border: 3px solid royalblue;
+border-style: dashed;     /* solid, dashed, dotted, double */
+border-radius: 12px;      /* round corners */
+border-bottom: 2px solid gray;  /* one side */`,
+try:`<div class="a">solid</div>
+<div class="b">dashed + round</div>
+<div class="c">only bottom</div>
+<style>
+div { padding: 12px; margin: 8px 0; }
+.a { border: 3px solid royalblue; }
+.b { border: 3px dashed tomato; border-radius: 14px; }
+.c { border-bottom: 4px solid seagreen; }
+</style>`,h:210,
+tips:['If you forget the style (solid), the border does not show at all.','<code class="in">border-radius: 50%</code> on a square makes a circle.'],
+links:[['MDN: border','https://developer.mozilla.org/en-US/docs/Web/CSS/border'],['W3Schools: CSS Borders','https://www.w3schools.com/css/css_border.asp']]},
+{sec:'The Box Model',id:'margin',t:'Margin',sub:'space outside the border',kw:'margin auto center',
+p:['<code class="in">margin</code> pushes other boxes away. It uses the same one, two or four value rules as padding.','<code class="in">margin: 0 auto;</code> centers a box that has a <code class="in">width</code>: top/bottom 0, left/right take the free space equally.'],
+code:`margin: 20px;
+margin: 0 auto;      /* center horizontally */
+margin-top: 40px;`,
+try:`<div class="box">Centered box</div>
+<style>
+.box {
+  width: 200px;
+  margin: 20px auto;
+  padding: 12px;
+  background: #dbe8ff;
+  border: 2px solid royalblue;
+  text-align: center;
+}
+</style>`,h:140,
+tips:['Margin <b>auto</b> only centers sideways, and only when the box has a width.','Vertical margins of two neighbours can merge into the bigger one. This is called margin collapse. It surprises everyone once.'],
+links:[['MDN: margin','https://developer.mozilla.org/en-US/docs/Web/CSS/margin'],['W3Schools: CSS Margins','https://www.w3schools.com/css/css_margin.asp']]},
+{sec:'The Box Model',id:'size',t:'Width, height and box-sizing',sub:'how big is the box really?',kw:'width height box-sizing border-box max-width',
+p:['By default, <code class="in">width</code> is only the content. Padding and border are added on top, so a 200px box with 20px padding becomes 240px wide. Confusing!','<code class="in">box-sizing: border-box;</code> fixes this: the width includes padding and border. Most developers put it on everything with <code class="in">*</code> (the universal selector).'],
+code:`* {
+  box-sizing: border-box;
+}
+.box { width: 200px; padding: 20px; }  /* total stays 200px */`,
+try:`<div class="a">content-box (default)</div>
+<div class="b">border-box</div>
+<style>
+div { width: 200px; padding: 20px; border: 4px solid royalblue; margin-bottom: 10px; background: #dbe8ff; }
+.b { box-sizing: border-box; }
+</style>`,h:170,
+tips:['Compare the two boxes. Same width: 200px. The second one really is 200px.','<code class="in">max-width</code> is great for images: <code class="in">max-width: 100%</code> stops them from overflowing.'],
+links:[['MDN: box-sizing','https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing'],['W3Schools: CSS Height and Width','https://www.w3schools.com/css/css_dimension.asp']]},
+{sec:'The Box Model',id:'universal',t:'Review: the * selector and reset',sub:'start every project clean',kw:'universal selector reset margin 0',
+p:['The <b>universal selector</b> <code class="in">*</code> matches every tag. We use it at the top of the CSS file to remove the browser\'s default spacing and to set <code class="in">box-sizing</code>.'],
+code:`* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}`,
+try:`<h1>Title</h1>
+<p>Paragraph without default margin.</p>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+h1 { background: #dbe8ff; }
+p { background: lightyellow; }
+</style>`,
+tips:['Remove the <code class="in">*</code> rule and compare the gaps.'],
+links:[['MDN: Universal selector','https://developer.mozilla.org/en-US/docs/Web/CSS/Universal_selectors']]},
+{sec:'CSS Positioning',id:'pos-intro',t:'5 types of positioning',sub:'position, top, bottom, left, right, z-index',kw:'position static relative absolute fixed sticky',
+p:['The <code class="in">position</code> property decides how a box is placed. It has five values: <b>static</b>, <b>relative</b>, <b>absolute</b>, <b>fixed</b>, <b>sticky</b>.','Four helper properties move a positioned box: <code class="in">top</code>, <code class="in">bottom</code>, <code class="in">left</code>, <code class="in">right</code>. And <code class="in">z-index</code> decides which box is on top.'],
+code:`position: static | relative | absolute | fixed | sticky;
+top: 10px;  bottom: 10px;  left: 10px;  right: 10px;
+z-index: 1;`,
+tips:['Real-world example: a "Chat" button that stays in the corner while you scroll is <b>fixed</b>. A menu that sticks at the top is <b>sticky</b>.'],
+links:[['MDN: position','https://developer.mozilla.org/en-US/docs/Web/CSS/position'],['W3Schools: CSS Layout - position','https://www.w3schools.com/css/css_positioning.asp']]},
+{sec:'CSS Positioning',id:'static',t:'Static positioning',sub:'the default flow',kw:'position static',
+p:['<b>static</b> is the default. The box sits in the normal HTML flow, top to bottom. <code class="in">top</code>, <code class="in">left</code> and the others do nothing on a static box.'],
+try:`<div class="box">Static box</div>
+<p>Normal text after it.</p>
+<style>
+.box { position: static; top: 50px; left: 50px; width: 120px; padding: 10px; background: #2563eb; color: white; }
+</style>`,h:150,
+tips:['Even with <code class="in">top: 50px</code> the box does not move. Change <code class="in">static</code> to <code class="in">relative</code> and run.']},
+{sec:'CSS Positioning',id:'relative',t:'Relative positioning',sub:'move from its normal place',kw:'position relative',
+p:['<b>relative</b> keeps the box in the flow, but you can nudge it away from where it would normally be with <code class="in">top</code>, <code class="in">left</code>, <code class="in">right</code>, <code class="in">bottom</code>. The empty space it leaves behind stays.','Another big job: a relative box becomes the <b>reference point</b> for absolute boxes inside it (see next page).'],
+try:`<p>Before</p>
+<div class="box">Relative box</div>
+<p>After (the gap stays)</p>
+<style>
+.box { position: relative; top: 15px; left: 60px; width: 140px; padding: 10px; background: #2563eb; color: white; }
+</style>`,h:190,
+tips:['<code class="in">left: 60px</code> moves the box 60px to the right (it pushes away from the left edge).'],
+links:[['MDN: position relative','https://developer.mozilla.org/en-US/docs/Web/CSS/position#relative']]},
+{sec:'CSS Positioning',id:'absolute',t:'Absolute positioning',sub:'relative to the nearest positioned parent',kw:'position absolute',
+p:['<b>absolute</b> takes the box out of the flow. Other boxes act as if it is not there. It is placed using <code class="in">top/left/right/bottom</code> from the nearest parent that has a <code class="in">position</code> other than static. If there is none, it uses the whole page.','Recipe: parent gets <code class="in">position: relative</code>, child gets <code class="in">position: absolute</code>.'],
+code:`.parent { position: relative; }
+.child  { position: absolute; top: 10px; right: 10px; }`,
+try:`<div class="parent">
+  Parent (relative)
+  <div class="child">Child (absolute)</div>
+</div>
+<style>
+.parent { position: relative; height: 110px; background: #dbe8ff; border: 2px solid royalblue; padding: 8px; }
+.child { position: absolute; top: 10px; right: 10px; background: tomato; color: white; padding: 8px; }
+</style>`,h:170,
+tips:['Delete <code class="in">position: relative</code> from the parent and watch the red box jump to the page corner.','Real-world example: a "NEW" badge in the corner of a product card.'],
+links:[['MDN: position absolute','https://developer.mozilla.org/en-US/docs/Web/CSS/position#absolute']]},
+{sec:'CSS Positioning',id:'fixed',t:'Fixed positioning',sub:'stays on the screen',kw:'position fixed',
+p:['<b>fixed</b> places the box relative to the browser window. It does not move when you scroll.'],
+try:`<div class="fixed">Fixed</div>
+<p>Scroll inside this result window.</p>
+<p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p><p>Line 9</p><p>Line 10</p>
+<style>
+.fixed { position: fixed; top: 10px; right: 10px; background: #2563eb; color: white; padding: 8px 14px; border-radius: 8px; }
+</style>`,h:170,
+tips:['Use fixed for chat buttons and cookie bars. A fixed box covers other content, so leave room.']},
+{sec:'CSS Positioning',id:'sticky',t:'Sticky positioning',sub:'normal until you scroll to it',kw:'position sticky',
+p:['<b>sticky</b> acts like relative until you scroll to a chosen point, then it "sticks" like fixed. You must set <code class="in">top</code> (or another side) so the browser knows where to stick.'],
+try:`<h3 class="sticky">I stick at the top</h3>
+<p>Scroll inside this result window.</p>
+<p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p><p>Line 9</p><p>Line 10</p><p>Line 11</p><p>Line 12</p>
+<style>
+.sticky { position: sticky; top: 0; background: #2563eb; color: white; margin: 0; padding: 8px; }
+</style>`,h:170,
+tips:['If sticky does nothing, you forgot <code class="in">top: 0</code> or a parent has <code class="in">overflow: hidden</code>.']},
+{sec:'CSS Positioning',id:'zindex',t:'z-index: who is on top?',sub:'stacking order',kw:'z-index layers stack',
+p:['When boxes overlap, <code class="in">z-index</code> decides which is in front. A bigger number is in front. It only works on boxes that have a <code class="in">position</code> (not static).'],
+code:`.a { position: absolute; z-index: 1; }
+.b { position: absolute; z-index: 2; }  /* b is in front */`,
+try:`<div class="wrap">
+  <div class="a">A</div>
+  <div class="b">B</div>
+</div>
+<style>
+.wrap { position: relative; height: 120px; }
+.a, .b { position: absolute; width: 90px; height: 70px; color: white; padding: 6px; font-weight: bold; }
+.a { background: tomato; top: 10px; left: 10px; z-index: 2; }
+.b { background: royalblue; top: 40px; left: 50px; z-index: 1; }
+</style>`,h:170,
+tips:['Swap the two numbers and run. Box B comes to the front.','Think of paper sheets on a desk: z-index is the pile order.'],
+links:[['MDN: z-index','https://developer.mozilla.org/en-US/docs/Web/CSS/z-index'],['W3Schools: CSS z-index','https://www.w3schools.com/css/css_z-index.asp']]},
+{sec:'CSS Positioning',id:'circle',t:'Challenge: a circle inside a box',sub:'border-radius plus absolute',kw:'circle border-radius challenge',
+p:['A circle is a square with <code class="in">border-radius: 50%</code>. Place a red circle in the bottom-right of a blue box using absolute positioning.','Challenge: move the circle so it sits in the top-left corner, 20px from each side.'],
+code:`.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: red;
+}`,
+try:`<div class="box">
+  <div class="circle"></div>
+</div>
+<style>
+.box { position: relative; width: 320px; height: 180px; background: blue; }
+.circle { position: absolute; right: 20px; bottom: 20px; width: 100px; height: 100px; border-radius: 50%; background: red; }
+</style>`,h:210,
+tips:['Both width and height must be the same, or you get an oval.']},
+{sec:'Icons and Google Fonts',id:'google-fonts',t:'Adding Google Fonts',sub:'free fonts from fonts.google.com',kw:'google fonts font-family link roboto',
+p:['<b>Steps</b>',
+'<ol><li>Open <b>fonts.google.com</b> and search for a font, for example <b>Roboto</b>.</li><li>Click the font, then choose the styles you need (for example Regular 400 and Bold 700).</li><li>Click <b>Get embed code</b>, choose <b>Web</b>, and copy the <code class="in">&lt;link&gt;</code> lines.</li><li>Paste them inside <code class="in">&lt;head&gt;</code> of your HTML.</li><li>Copy the <b>CSS rule</b> from the same page into your CSS: <code class="in">font-family: "Roboto", sans-serif;</code></li></ol>'],
+code:`<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+body { font-family: "Roboto", sans-serif; }`,
+try:`<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<h1>This is a test</h1>
+<p>Roboto from Google Fonts.</p>
+<style>
+body { font-family: "Roboto", sans-serif; }
+</style>`,
+tips:['Pick only the weights you use. Each one makes the page a little slower.','Always keep a backup like <code class="in">sans-serif</code> at the end of font-family.'],
+links:[['Google Fonts','https://fonts.google.com'],['MDN: Web fonts','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts']]},
+{sec:'Icons and Google Fonts',id:'font-awesome',t:'Adding icons with Font Awesome',sub:'icons are just text with a class',kw:'icons font awesome cdn cdnjs i class fa-brands',
+p:['<b>Steps</b>','<ol><li>Search "font awesome cdn" and open the <b>cdnjs</b> page for Font Awesome.</li><li>Copy the link for <code class="in">all.min.css</code> and paste it as a <code class="in">&lt;link rel="stylesheet"&gt;</code> in your <code class="in">&lt;head&gt;</code>.</li><li>On fontawesome.com open <b>Icons</b>, search (for example "facebook") and click the icon.</li><li>Copy its HTML, like <code class="in">&lt;i class="fa-brands fa-facebook"&gt;&lt;/i&gt;</code>, and paste it in your <code class="in">&lt;body&gt;</code>.</li></ol>','Because an icon is a font, you can change its <code class="in">color</code> and <code class="in">font-size</code> with CSS.'],
+code:`<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+<i class="fa-brands fa-facebook"></i>`,
+try:`<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<p>
+  <i class="fa-brands fa-facebook"></i>
+  <i class="fa-brands fa-youtube"></i>
+  <i class="fa-solid fa-house"></i>
+</p>
+<style>
+i { font-size: 32px; color: royalblue; margin-right: 10px; }
+</style>`,
+tips:['The version number in the link may be different from the one in class. Use the version your cdnjs link shows.','Icons use <code class="in">fa-brands</code> for logos and <code class="in">fa-solid</code> for plain icons.'],
+links:[['Font Awesome','https://fontawesome.com/icons'],['cdnjs: Font Awesome','https://cdnjs.com/libraries/font-awesome']]},
+{sec:'Icons and Google Fonts',id:'footer-challenge',t:'Challenge: a page with a sticky footer',sub:'grid with 3 rows',kw:'footer grid 100vh challenge desktop tablet phone',
+p:['Build a page with a header, a main area and a footer. On a big screen the footer is dark and has 3 columns. On a phone the columns stack and the header shows a menu button.','Hint for a footer that always stays at the bottom: make the body a grid with three rows, and give it a minimum height of the full screen.'],
+code:`body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;  /* header, main, footer */
+  min-height: 100vh;
+}`,
+try:`<header>Header</header>
+<main>Main (grows to fill the space)</main>
+<footer>Footer (sticks to the bottom)</footer>
+<style>
+* { margin: 0; box-sizing: border-box; }
+body { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+header { background: #2563eb; color: white; padding: 12px; }
+main { padding: 12px; }
+footer { background: #0f172a; color: white; padding: 12px; }
+</style>`,h:200,
+tips:['<code class="in">1fr</code> means "take all the free space". <code class="in">100vh</code> means 100% of the screen height.','Delete the <code class="in">min-height</code> line and see the footer jump up.'],
+links:[['MDN: grid-template-rows','https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows']]}
+]});
+
+LESSONS.push({n:3,title:'Flexbox and Grid',blurb:'Control how boxes sit next to each other: display, flexbox for rows and columns, grid for layouts.',topics:[
+{sec:'Display',id:'display',t:'display: block, inline, inline-block, none',sub:'how a box behaves in the flow',kw:'display block inline inline-block none',
+p:['<b>block</b>: takes the full row, starts on a new line (div, p, h1).','<b>inline</b>: only as wide as its content, stays in the line (span, a). Width and height do not work.','<b>inline-block</b>: stays in the line, but width and height work.','<b>none</b>: the box disappears completely.'],
+code:`display: block;
+display: inline;
+display: inline-block;
+display: none;`,
+try:`<span class="a">inline</span> <span class="a">inline</span>
+<span class="b">inline-block</span> <span class="b">inline-block</span>
+<div class="c">block</div>
+<div class="d">I am hidden</div>
+<style>
+span, div { background: #dbe8ff; border: 1px solid royalblue; padding: 4px; margin: 4px; }
+.b { display: inline-block; width: 110px; height: 40px; }
+.d { display: none; }
+</style>`,h:210,
+tips:['Change <code class="in">.d</code> to <code class="in">display: block</code> to show it again.','Real-world example: a menu button that is hidden on desktop and shown on a phone.'],
+links:[['MDN: display','https://developer.mozilla.org/en-US/docs/Web/CSS/display'],['W3Schools: CSS Display','https://www.w3schools.com/css/css_display_visibility.asp']]},
+{sec:'Flexbox',id:'flex',t:'Flexbox: display flex',sub:'put children in a row',kw:'display flex container items',
+p:['Put <code class="in">display: flex</code> on the <b>parent</b> (the container). Its direct children (the items) now sit side by side in a row.','Analogy: books on a shelf. The shelf is the container; the books are the items.'],
+code:`.container { display: flex; }`,
+try:`<div class="container">
+  <div>1</div><div>2</div><div>3</div>
+</div>
+<style>
+.container { display: flex; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 14px; margin: 4px; }
+</style>`,h:110,
+tips:['Flex only affects the <b>direct children</b>, not grandchildren.','Remove <code class="in">display: flex</code> and watch the boxes stack again.'],
+links:[['MDN: Flexbox','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox'],['W3Schools: CSS Flexbox','https://www.w3schools.com/css/css3_flexbox.asp']]},
+{sec:'Flexbox',id:'gap',t:'gap',sub:'space between items',kw:'gap row-gap column-gap',
+p:['<code class="in">gap</code> adds even space between flex (or grid) items, without messy margins.'],
+code:`.container { display: flex; gap: 20px; }`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div></div>
+<style>
+.container { display: flex; gap: 20px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 14px; }
+</style>`,h:100,
+tips:['Gap only puts space <i>between</i> items, not at the outer edges.']},
+{sec:'Flexbox',id:'direction',t:'flex-direction',sub:'row or column',kw:'flex-direction row column reverse',
+p:['<code class="in">flex-direction</code> sets the main direction: <b>row</b> (default, left to right) or <b>column</b> (top to bottom). Add <code class="in">-reverse</code> to flip the order.'],
+code:`flex-direction: row;
+flex-direction: column;`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div></div>
+<style>
+.container { display: flex; flex-direction: column; gap: 8px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 10px; }
+</style>`,h:170,
+tips:['The main direction decides what justify-content and align-items mean (next two pages).']},
+{sec:'Flexbox',id:'justify',t:'justify-content',sub:'space along the main direction',kw:'justify-content center space-between space-around flex-end',
+p:['<code class="in">justify-content</code> places items along the <b>main</b> direction (left to right in a row). Common values: <b>flex-start</b>, <b>center</b>, <b>flex-end</b>, <b>space-between</b>, <b>space-around</b>.'],
+code:`justify-content: center;
+justify-content: space-between;`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div></div>
+<style>
+.container { display: flex; justify-content: space-between; border: 2px dashed gray; padding: 8px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 10px 18px; }
+</style>`,h:100,
+tips:['Try <code class="in">center</code>, <code class="in">flex-end</code> and <code class="in">space-around</code> one by one.','Real-world example: a navbar with the logo on the left and the links on the right is <code class="in">space-between</code>.']},
+{sec:'Flexbox',id:'align',t:'align-items',sub:'space across the main direction',kw:'align-items center stretch flex-start flex-end',
+p:['<code class="in">align-items</code> places items in the <b>other</b> direction (top to bottom in a row). The container needs some height to see it.'],
+code:`align-items: center;`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div></div>
+<style>
+.container { display: flex; justify-content: center; align-items: center; height: 120px; border: 2px dashed gray; gap: 10px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 10px 18px; }
+</style>`,h:150,
+tips:['<code class="in">justify-content: center</code> plus <code class="in">align-items: center</code> centers something perfectly. The famous trick!']},
+{sec:'Flexbox',id:'flex1',t:'flex: 1 (grow to fill)',sub:'share the free space',kw:'flex grow flex-grow',
+p:['<code class="in">flex: 1</code> on an item tells it to grow and use the free space. If all items have <code class="in">flex: 1</code> they share the space equally. A <code class="in">flex: 2</code> item gets double.'],
+code:`.item { flex: 1; }`,
+try:`<div class="container"><div class="a">flex: 1</div><div class="b">flex: 2</div><div class="a">flex: 1</div></div>
+<style>
+.container { display: flex; gap: 8px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 12px; }
+.a { flex: 1; }
+.b { flex: 2; }
+</style>`,h:100,
+tips:['Real-world example: a search box that fills all the free space next to a button.']},
+{sec:'Flexbox',id:'wrap',t:'flex-wrap',sub:'new line when full',kw:'flex-wrap wrap nowrap',
+p:['By default flex items squeeze into one line. <code class="in">flex-wrap: wrap</code> lets them move to the next line when there is not enough room.'],
+code:`flex-wrap: wrap;`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+<style>
+.container { display: flex; flex-wrap: wrap; gap: 8px; }
+.container div { width: 120px; background: #dbe8ff; border: 2px solid royalblue; padding: 12px; text-align: center; }
+</style>`,h:170,
+tips:['Drag the corner of the result window to make it narrower and watch the boxes wrap.']},
+{sec:'Grid',id:'grid',t:'Grid: columns and gap',sub:'rows and columns in a table-like layout',kw:'display grid grid-template-columns fr repeat',
+p:['Flexbox works in one direction. <b>Grid</b> works in two: rows and columns. Put <code class="in">display: grid</code> on the parent and define columns with <code class="in">grid-template-columns</code>.','<code class="in">fr</code> means a fraction of the free space. <code class="in">repeat(3, 1fr)</code> is a short way to write <code class="in">1fr 1fr 1fr</code>.'],
+code:`.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;   /* or repeat(3, 1fr) */
+  gap: 10px;
+}`,
+try:`<div class="container"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+<style>
+.container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.container div { background: #dbe8ff; border: 2px solid royalblue; padding: 14px; text-align: center; }
+</style>`,h:150,
+tips:['Try <code class="in">200px 1fr</code>: a fixed sidebar and a main area that fills the rest.'],
+links:[['MDN: CSS grid','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids'],['W3Schools: CSS Grid','https://www.w3schools.com/css/css_grid.asp']]},
+{sec:'Grid',id:'areas',t:'grid-template-areas',sub:'draw your layout with names',kw:'grid-template-areas grid-area layout header sidebar footer',
+p:['Give each part a name with <code class="in">grid-area</code>, then draw the page as text in <code class="in">grid-template-areas</code>. It reads like a map.'],
+code:`.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "side   main"
+    "footer footer";
+}
+.top  { grid-area: header; }`,
+try:`<div class="page">
+  <div class="top">Header</div>
+  <div class="side">Side</div>
+  <div class="main">Main</div>
+  <div class="foot">Footer</div>
+</div>
+<style>
+.page { display: grid; gap: 8px; grid-template-columns: 90px 1fr;
+  grid-template-areas: "top top" "side main" "foot foot"; }
+.page div { padding: 12px; background: #dbe8ff; border: 2px solid royalblue; }
+.top { grid-area: top; } .side { grid-area: side; }
+.main { grid-area: main; } .foot { grid-area: foot; }
+</style>`,h:210,
+tips:['Change the text map (for example put "side" on the right) and run. The page changes without touching the HTML.','Real-world example: on a phone you change the map to one column (Lesson 4).']},
+{sec:'Choose and practice',id:'vs',t:'Flexbox or Grid?',sub:'which one to use',kw:'flexbox vs grid',
+p:['<table><tr><th>Flexbox</th><th>Grid</th></tr><tr><td>One direction (row or column)</td><td>Two directions (rows and columns)</td></tr><tr><td>Content decides the size</td><td>Layout decides the size</td></tr><tr><td>Navbars, buttons in a row, centering</td><td>Page layouts, photo galleries, cards</td></tr></table>','You can use both together: grid for the page, flexbox inside each part.'],
+tips:['When in doubt: one row or one column = flexbox. A table-like shape = grid.']},
+{sec:'Choose and practice',id:'practice',t:'Practice games',sub:'learn by playing',kw:'froggy garden games resources',
+p:['Two free games make flexbox and grid stick:','<ul><li><b>Flexbox Froggy</b>: move frogs onto lily pads with flexbox.</li><li><b>CSS Grid Garden</b>: water carrots with grid.</li></ul>'],
+links:[['Flexbox Froggy','https://flexboxfroggy.com'],['CSS Grid Garden','https://cssgridgarden.com'],['MDN: Flexbox guide','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox'],['W3Schools: Flexbox','https://www.w3schools.com/css/css3_flexbox.asp']]}
+]});
+
+LESSONS.push({n:4,title:'Responsive Design',blurb:'Make one page look good on a desktop, a tablet and a phone. Then build a hero section.',topics:[
+{sec:'Responsive Design',id:'why',t:'Why responsive?',sub:'one page, many screens',kw:'responsive mobile phone tablet desktop',
+p:['People open websites on phones, tablets and big screens. A <b>responsive</b> page changes its layout to fit the screen, so nobody has to zoom or scroll sideways.','Analogy: water takes the shape of the glass.'],
+tips:['Open DevTools and click the phone/tablet icon (device mode) to test sizes.','Real-world example: a 3-column photo grid on desktop becomes 1 column on a phone.']},
+{sec:'Responsive Design',id:'viewport',t:'The viewport meta tag',sub:'tell phones to use the real width',kw:'viewport meta width=device-width',
+p:['Without this line, a phone pretends to be a big screen and shrinks your page. Put it in <code class="in">&lt;head&gt;</code> of every page.'],
+code:`<meta name="viewport" content="width=device-width, initial-scale=1.0">`,
+tips:['It is already in the VS Code <code class="in">!</code> starter page.'],
+links:[['MDN: Viewport meta tag','https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_element'],['W3Schools: RWD Viewport','https://www.w3schools.com/css/css_rwd_viewport.asp']]},
+{sec:'Responsive Design',id:'mediaquery',t:'Media queries',sub:'CSS that only works on some screens',kw:'@media max-width min-width',
+p:['A <b>media query</b> is an "if" for CSS: <i>if the screen is at most 600px wide, use these rules</i>.'],
+code:`@media (max-width: 600px) {
+  body { background: lightyellow; }
+}`,
+try:`<h2>Drag the bottom-right corner of the result window narrower than 400px</h2>
+<style>
+body { background: #dbe8ff; }
+@media (max-width: 400px) {
+  body { background: lightyellow; }
+  h2 { color: crimson; }
+}
+</style>`,h:170,
+tips:['<code class="in">max-width</code> means "this wide or narrower". <code class="in">min-width</code> means "this wide or wider".','Put media queries at the <b>bottom</b> of the CSS file so they win.'],
+links:[['MDN: Using media queries','https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries'],['W3Schools: Media Queries','https://www.w3schools.com/css/css_rwd_mediaqueries.asp']]},
+{sec:'Responsive Design',id:'breakpoints',t:'Breakpoints',sub:'the widths where the layout changes',kw:'breakpoint 768 1024 600',
+p:['A <b>breakpoint</b> is the width where you change the layout. Common ones:','<table><tr><th>Device</th><th>Width</th></tr><tr><td>Phone</td><td>up to 600px</td></tr><tr><td>Tablet</td><td>up to 900px</td></tr><tr><td>Desktop</td><td>wider than 900px</td></tr></table>','Do not chase device names. Change the layout when the content starts to look bad.'],
+tips:['Many teams design the phone first, then add <code class="in">min-width</code> queries for bigger screens.']},
+{sec:'Responsive Design',id:'grid-3-2-1',t:'Grid: 3 columns, then 2, then 1',sub:'classic card layout',kw:'grid-template-columns media query cards',
+p:['Start with 3 columns. At tablet width change to 2. At phone width change to 1.'],
+code:`.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }`,
+try:`<div class="cards"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+<style>
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cards div { background: #dbe8ff; border: 2px solid royalblue; padding: 14px; text-align: center; }
+@media (max-width: 500px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 300px) { .cards { grid-template-columns: 1fr; } }
+</style>`,h:200,
+tips:['Drag the corner of the result window to see 3, then 2, then 1 column.']},
+{sec:'Responsive Design',id:'flex-row-col',t:'Flexbox: row to column',sub:'stack on small screens',kw:'flex-direction column media query',
+p:['A row of items that fits on desktop can be squeezed on a phone. Switch the direction to <code class="in">column</code> in a media query.'],
+code:`.row { display: flex; gap: 10px; }
+@media (max-width: 600px) { .row { flex-direction: column; } }`,
+try:`<div class="row"><div>One</div><div>Two</div><div>Three</div></div>
+<style>
+.row { display: flex; gap: 10px; }
+.row div { flex: 1; background: #dbe8ff; border: 2px solid royalblue; padding: 14px; text-align: center; }
+@media (max-width: 350px) { .row { flex-direction: column; } }
+</style>`,h:200,
+tips:['Narrow the result window below 350px.']},
+{sec:'Responsive Design',id:'areas-phone',t:'Grid areas on a phone',sub:'redraw the map',kw:'grid-template-areas media query',
+p:['With <code class="in">grid-template-areas</code> you can redraw the whole page for a phone by only changing the map in a media query.'],
+try:`<div class="page"><div class="top">Header</div><div class="side">Side</div><div class="main">Main</div><div class="foot">Footer</div></div>
+<style>
+.page { display: grid; gap: 8px; grid-template-columns: 90px 1fr; grid-template-areas: "top top" "side main" "foot foot"; }
+.page div { padding: 12px; background: #dbe8ff; border: 2px solid royalblue; }
+.top{grid-area:top}.side{grid-area:side}.main{grid-area:main}.foot{grid-area:foot}
+@media (max-width: 350px) {
+  .page { grid-template-columns: 1fr; grid-template-areas: "top" "main" "side" "foot"; }
+}
+</style>`,h:260,
+tips:['On the phone map the main part comes before the side part. The HTML did not change.']},
+{sec:'Responsive Design',id:'autofit',t:'auto-fit and minmax',sub:'responsive without media queries',kw:'auto-fit auto-fill minmax repeat',
+p:['<code class="in">repeat(auto-fit, minmax(150px, 1fr))</code> means: fit as many columns as possible, each at least 150px wide, and share the rest. The grid becomes responsive by itself.'],
+code:`grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));`,
+try:`<div class="cards"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+<style>
+.cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.cards div { background: #dbe8ff; border: 2px solid royalblue; padding: 14px; text-align: center; }
+</style>`,h:200,
+tips:['Drag the window wider and narrower. No media query is used.']},
+{sec:'Responsive Design',id:'hide',t:'Hide and show with display: none',sub:'different content for different screens',kw:'display none hide show mobile',
+p:['You can hide a part on one screen and show it on another. Real-world example: a long menu on desktop, a small menu button on a phone.'],
+code:`.menu-btn { display: none; }
+@media (max-width: 600px) {
+  .menu-btn { display: block; }
+  .links { display: none; }
+}`,
+try:`<nav><span class="links">Home | About | Contact</span><button class="menu-btn">Menu</button></nav>
+<style>
+nav { background: #dbe8ff; padding: 10px; }
+.menu-btn { display: none; }
+@media (max-width: 350px) {
+  .menu-btn { display: inline-block; }
+  .links { display: none; }
+}
+</style>`,h:110,
+tips:['Narrow the result window below 350px and the links turn into a button.']},
+{sec:'Responsive Design',id:'menu-hover',t:'A menu button with hover',sub:'show the menu when the mouse is over it',kw:'hover menu dropdown',
+p:['A simple phone menu: hide the links, and show them when the mouse is over the menu area with the <code class="in">:hover</code> selector.'],
+code:`.menu .links { display: none; }
+.menu:hover .links { display: block; }`,
+try:`<div class="menu">
+  <button>Menu</button>
+  <div class="links"><a href="#">Home</a><a href="#">About</a><a href="#">Contact</a></div>
+</div>
+<style>
+.menu { width: 140px; }
+.menu button { width: 100%; padding: 8px; }
+.links { display: none; background: #dbe8ff; }
+.links a { display: block; padding: 8px; text-decoration: none; }
+.menu:hover .links { display: block; }
+</style>`,h:170,
+tips:['Phones have no mouse, so real sites often use a little JavaScript click instead. You will do that in Lesson 6.']},
+{sec:'Hero Section',id:'hero-html',t:'What is a hero section?',sub:'the big area at the top of a page',kw:'hero banner header',
+p:['A <b>hero</b> is the big first area of a website: a headline, a short text, a button, and a background picture or color.'],
+code:`<section class="hero">
+  <div class="hero-text">
+    <h1>Hello, I am Sah</h1>
+    <p>I build websites.</p>
+    <a href="#">See my work</a>
+  </div>
+</section>`,
+try:`<section class="hero">
+  <h1>Hello, I am Sah</h1>
+  <p>I build websites.</p>
+  <a href="#">See my work</a>
+</section>
+<style>
+.hero { background: #2563eb; color: white; padding: 40px 20px; text-align: center; }
+.hero a { display: inline-block; background: white; color: #2563eb; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+</style>`,h:220},
+{sec:'Hero Section',id:'hero-center',t:'Placing the text: grid centering',sub:'center text in the hero',kw:'place-items center min-height',
+p:['Make the hero tall with <code class="in">min-height</code> and center its text with grid: <code class="in">display: grid; place-items: center;</code>.'],
+code:`.hero { min-height: 60vh; display: grid; place-items: center; }`,
+try:`<section class="hero"><div><h1>Centered hero</h1><p>With grid.</p></div></section>
+<style>
+.hero { min-height: 150px; display: grid; place-items: center; background: #dbe8ff; text-align: center; }
+</style>`,h:190,
+tips:['<code class="in">vh</code> means a percentage of the screen height: 60vh is 60% of it.']},
+{sec:'Hero Section',id:'hero-bg',t:'Background color and image',sub:'background-color, background-image',kw:'background-image url background-color',
+p:['<code class="in">background-color</code> fills with one color. <code class="in">background-image: url(...)</code> uses a picture. Always keep a background color as a backup.'],
+code:`.hero {
+  background-color: #2563eb;
+  background-image: url("photo.jpg");
+}`,
+try:`<section class="hero"><h1>Hero text</h1></section>
+<style>
+.hero { padding: 50px 20px; color: white; text-align: center;
+  background-color: #2563eb;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='6' fill='white' fill-opacity='0.35'/%3E%3C/svg%3E");
+}
+</style>`,h:170,
+tips:['The picture here is a tiny built-in pattern so this box works without internet. In your project use a file or a link, for example from Unsplash.']},
+{sec:'Hero Section',id:'hero-gradient',t:'linear-gradient',sub:'blend two colors, or darken a photo',kw:'gradient linear-gradient overlay',
+p:['<code class="in">linear-gradient(direction, color1, color2)</code> fades between colors. A transparent dark gradient on top of a photo makes the white text easy to read.'],
+code:`background-image: linear-gradient(to right, #2563eb, #7c3aed);
+background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url("photo.jpg");`,
+try:`<section class="hero"><h1>Gradient hero</h1></section>
+<style>
+.hero { padding: 50px 20px; color: white; text-align: center;
+  background-image: linear-gradient(to right, #2563eb, #7c3aed); }
+</style>`,h:170,
+tips:['Try <code class="in">to bottom</code>, <code class="in">45deg</code> or add a third color.']},
+{sec:'Hero Section',id:'hero-bg-props',t:'background-size, position, repeat',sub:'control the picture',kw:'background-size cover position center no-repeat',
+p:['<code class="in">background-size: cover</code> makes the picture fill the box. <code class="in">background-position: center</code> chooses which part stays visible. <code class="in">background-repeat: no-repeat</code> stops tiling.'],
+code:`.hero {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}`,
+try:`<section class="hero"><h1>cover + center</h1></section>
+<style>
+.hero { height: 130px; color: white; display: grid; place-items: center;
+  background-image: linear-gradient(135deg, #f97316, #db2777);
+  background-size: cover; background-position: center; background-repeat: no-repeat; }
+</style>`,h:170,
+tips:['<code class="in">cover</code> may crop the picture. <code class="in">contain</code> shows all of it but may leave empty space.'],
+links:[['MDN: background','https://developer.mozilla.org/en-US/docs/Web/CSS/background'],['W3Schools: CSS Backgrounds','https://www.w3schools.com/css/css_background.asp']]},
+{sec:'Hero Section',id:'hero-video',t:'Video behind the text and reduced motion',sub:'video background with respect',kw:'video autoplay muted loop prefers-reduced-motion',
+p:['A video can play behind the text: put a <code class="in">&lt;video&gt;</code> inside the hero, make it cover the area, and put the text on top. It needs <code class="in">autoplay muted loop playsinline</code> to start by itself.','Some people feel sick from moving pictures. The setting <code class="in">prefers-reduced-motion</code> tells you they asked for less motion, so hide the video for them.'],
+code:`<video autoplay muted loop playsinline src="bg.mp4"></video>
+
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .hero video { display: none; } }`,
+tips:['Keep the video small (a few MB) so the page loads fast.']}
+]});
+
+LESSONS.push({n:5,title:'JavaScript Basics',blurb:'Make the page do things: pop-ups, the console, variables, data types, asking the user, and showing text on the page.',topics:[
+{sec:'Meet JavaScript',id:'three-langs',t:'HTML, CSS and JavaScript',sub:'who does what',kw:'html css javascript difference',
+p:['<table><tr><th>Language</th><th>Job</th><th>Like a house</th></tr><tr><td>HTML</td><td>Structure and content</td><td>Walls and rooms</td></tr><tr><td>CSS</td><td>Look and style</td><td>Paint and furniture</td></tr><tr><td>JavaScript</td><td>Behavior: things that happen</td><td>Electricity: lights, doors</td></tr></table>','Without CSS the page is plain. Without JavaScript the page looks fine but does nothing when you click.'],
+tips:['The Web Developer Chrome extension can switch CSS and JavaScript off so you can see what each one does.']},
+{sec:'Meet JavaScript',id:'console',t:'The Console and simple math',sub:'a place to type JavaScript',kw:'console devtools math inspect',
+p:['Open DevTools (F12) and click the <b>Console</b> tab. You can type JavaScript there and press Enter to run it. Try simple math: <code class="in">2 + 3</code>.','Below is a mini console. The result of <code class="in">console.log</code> shows in the black box.'],
+try:`<script>
+console.log(2 + 3);
+console.log(10 * 4);
+console.log(20 / 5);
+<\/script>`,h:60,
+tips:['Use <code class="in">*</code> for times and <code class="in">/</code> for divide.','The Console is the best place to test one small idea.'],
+links:[['MDN: Console','https://developer.mozilla.org/en-US/docs/Web/API/console'],['W3Schools: JS Output','https://www.w3schools.com/js/js_output.asp']]},
+{sec:'Meet JavaScript',id:'alert',t:'alert()',sub:'a pop-up message',kw:'alert popup message',
+p:['<code class="in">alert("Hello")</code> shows a pop-up box with your message. Text must be inside quotes. End the line with a semicolon.','In this site the pop-up appears in the yellow lines of the black box, so it cannot block you.'],
+code:`alert("Hello");`,
+try:`<script>
+alert("Hello Sah");
+<\/script>`,h:60,
+tips:['Use alert while learning. Real websites rarely use it because it interrupts people.'],
+links:[['MDN: alert','https://developer.mozilla.org/en-US/docs/Web/API/Window/alert']]},
+{sec:'Meet JavaScript',id:'consolelog',t:'console.log()',sub:'write a message for the developer',kw:'console.log print output debug',
+p:['<code class="in">console.log(...)</code> prints a message in the Console. Visitors do not see it, so it is the developer\'s notebook. It is the number one tool to find bugs.'],
+code:`console.log("Hello");
+console.log(5 + 5);`,
+try:`<script>
+console.log("Hello Sah");
+console.log(5 + 5);
+console.log("Jack is", 12, "years old");
+<\/script>`,h:60,
+tips:['You can put several things in one log, separated by commas.','If something looks wrong, log the variable to see its value.'],
+links:[['MDN: console.log','https://developer.mozilla.org/en-US/docs/Web/API/console/log_static']]},
+{sec:'Meet JavaScript',id:'snippets',t:'Snippets: save code in DevTools',sub:'run longer code in Chrome',kw:'snippets sources devtools',
+p:['The Console runs one line at a time. For longer code, use a <b>Snippet</b>.','<ol><li>Open DevTools, go to the <b>Sources</b> tab.</li><li>Click <b>Snippets</b>, then <b>New snippet</b>.</li><li>Rename it, write your code, press <b>Ctrl+Enter</b> (Cmd+Enter on Mac) to run.</li></ol>'],
+tips:['The output appears in the Console tab.']},
+{sec:'Variables and data',id:'variables',t:'Variables: let, const, var',sub:'a labeled box that keeps a value',kw:'let const var variable store',
+p:['A <b>variable</b> is a box with a name that keeps a value. Analogy: a labeled jar.','<b>let</b>: the value can change later. <b>const</b>: the value never changes. <b>var</b>: the old way; avoid it in new code.'],
+code:`let score = 10;
+score = 20;           // allowed
+const name = "Sah";
+// name = "Jack";     // error!`,
+try:`<script>
+let score = 10;
+score = 20;
+const name = "Sah";
+console.log(name, "has score", score);
+<\/script>`,h:60,
+tips:['Pick clear names: <code class="in">userAge</code> is better than <code class="in">x</code>.','Start with <code class="in">const</code>. Change to <code class="in">let</code> only if you need to change the value.'],
+links:[['MDN: Variables','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Variables'],['W3Schools: JS Variables','https://www.w3schools.com/js/js_variables.asp']]},
+{sec:'Variables and data',id:'datatypes',t:'Data types and typeof',sub:'string, number, boolean',kw:'string number boolean typeof',
+p:['<b>String</b>: text in quotes, like <code class="in">"Sah"</code>.','<b>Number</b>: no quotes, like <code class="in">12</code> or <code class="in">3.5</code>.','<b>Boolean</b>: only <code class="in">true</code> or <code class="in">false</code>.','<code class="in">typeof</code> tells you the type of a value.'],
+code:`typeof "Sah"   // "string"
+typeof 12      // "number"
+typeof true    // "boolean"`,
+try:`<script>
+console.log(typeof "Sah");
+console.log(typeof 12);
+console.log(typeof true);
+console.log(typeof "12");
+<\/script>`,h:70,
+tips:['<code class="in">"12"</code> with quotes is text, not a number!'],
+links:[['MDN: typeof','https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof'],['W3Schools: Data Types','https://www.w3schools.com/js/js_datatypes.asp']]},
+{sec:'Variables and data',id:'concat',t:'Join text with +',sub:'string concatenation',kw:'concatenation join plus string',
+p:['The <code class="in">+</code> sign joins texts together. Do not forget the space inside the quotes.'],
+code:`let first = "Sah";
+let last = "Doh";
+console.log(first + " " + last);   // Sah Doh`,
+try:`<script>
+let first = "Sah";
+let friend = "Jack";
+console.log("Hello " + first + " and " + friend + "!");
+console.log("5" + 5);
+<\/script>`,h:60,
+tips:['With text, <code class="in">"5" + 5</code> gives <code class="in">"55"</code>, not 10. The + joins instead of adding.']},
+{sec:'Variables and data',id:'prompt',t:'prompt()',sub:'ask the user a question',kw:'prompt input ask user',
+p:['<code class="in">prompt("question")</code> shows a box with a text field. What the user types comes back as a string, so you can save it in a variable.','In this Try it box type your answer in the little "prompt answer" field above, then press Run.'],
+code:`let name = prompt("What is your name?");
+alert("Hello " + name);`,
+try:`<script>
+let name = prompt("What is your name?");
+alert("Hello " + name);
+<\/script>`,h:60,
+tips:['The answer is always a string, even if the user types a number.','Challenge: ask for two names (yours and Jack\'s) and show both in one message.'],
+links:[['MDN: prompt','https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt']]},
+{sec:'Page and files',id:'dom',t:'Show it on the page (DOM)',sub:'change a tag from JavaScript',kw:'dom getElementById textContent innerHTML',
+p:['The <b>DOM</b> (Document Object Model) is the page as JavaScript sees it: a tree of tags that JavaScript can find and change.','Step 1: give the tag an <code class="in">id</code>. Step 2: find it with <code class="in">document.getElementById("id")</code>. Step 3: change its <code class="in">textContent</code>.'],
+code:`<p id="msg">Old text</p>
+<script>
+  document.getElementById("msg").textContent = "New text";
+<\/script>`,
+try:`<p id="msg">Old text</p>
+<script>
+let name = "Sah";
+document.getElementById("msg").textContent = "Hello " + name;
+<\/script>`,h:70,
+tips:['The script must come <b>after</b> the tag, or JavaScript will not find it yet. That is why scripts go at the end of the body.'],
+links:[['MDN: DOM introduction','https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction'],['W3Schools: JS HTML DOM','https://www.w3schools.com/js/js_htmldom.asp']]},
+{sec:'Page and files',id:'internal-js',t:'Internal JavaScript',sub:'a script tag in the HTML file',kw:'script tag internal',
+p:['Write JavaScript between <code class="in">&lt;script&gt;</code> tags. Put the tag just before <code class="in">&lt;/body&gt;</code>.'],
+code:`<body>
+  <h1 id="title">Hello</h1>
+  <script>
+    document.getElementById("title").textContent = "Hi Sah";
+  <\/script>
+</body>`,
+try:`<h1 id="title">Hello</h1>
+<script>
+document.getElementById("title").textContent = "Hi Sah";
+<\/script>`,h:80},
+{sec:'Page and files',id:'external-js',t:'External JavaScript',sub:'a separate .js file',kw:'script src external file',
+p:['Better for real projects: put the code in its own file, for example <code class="in">script.js</code>, and connect it with <code class="in">src</code>. Like CSS, one file can be shared by many pages.'],
+code:`<script src="script.js"><\/script>   <!-- just before </body> -->
+
+/* script.js */
+console.log("Hello from the file");`,
+tips:['A script tag with <code class="in">src</code> must be empty. Do not also write code inside it.','If nothing happens, open Console and look for a red error: often the file name or path is wrong.']}
+]});
+
+LESSONS.push({n:6,title:'JavaScript Logic',blurb:'Do math, compare values, make decisions with if/else, reuse code with functions, and react to clicks.',topics:[
+{sec:'Operators',id:'maths',t:'Maths operators',sub:'+ - * / % and more',kw:'operators math arithmetic modulo remainder',
+p:['<table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td>+</td><td>add</td><td>5 + 2 = 7</td></tr><tr><td>-</td><td>subtract</td><td>5 - 2 = 3</td></tr><tr><td>*</td><td>multiply</td><td>5 * 2 = 10</td></tr><tr><td>/</td><td>divide</td><td>10 / 2 = 5</td></tr><tr><td>%</td><td>remainder</td><td>7 % 2 = 1</td></tr><tr><td>**</td><td>power</td><td>2 ** 3 = 8</td></tr></table>','Short forms: <code class="in">score += 1</code> means <code class="in">score = score + 1</code>.'],
+try:`<script>
+let a = 7;
+let b = 2;
+console.log(a + b, a - b, a * b);
+console.log(a / b);
+console.log(a % b);
+let score = 10;
+score += 5;
+console.log(score);
+<\/script>`,h:60,
+tips:['<code class="in">%</code> is great to test even or odd: <code class="in">n % 2 === 0</code> means even.'],
+links:[['MDN: Math in JavaScript','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Math'],['W3Schools: JS Operators','https://www.w3schools.com/js/js_operators.asp']]},
+{sec:'Operators',id:'compare',t:'Comparison operators',sub:'compare two values, get true or false',kw:'=== !== > < >= <= equal compare',
+p:['A comparison always gives a <b>boolean</b>: <code class="in">true</code> or <code class="in">false</code>.','<table><tr><th>Operator</th><th>Meaning</th></tr><tr><td>===</td><td>equal (same value and type)</td></tr><tr><td>!==</td><td>not equal</td></tr><tr><td>&gt; &lt;</td><td>bigger, smaller</td></tr><tr><td>&gt;= &lt;=</td><td>bigger or equal, smaller or equal</td></tr></table>'],
+try:`<script>
+let age = 12;
+console.log(age > 10);
+console.log(age === 12);
+console.log(age !== 12);
+console.log("Sah" === "sah");
+<\/script>`,h:70,
+tips:['One <code class="in">=</code> saves a value. Three <code class="in">===</code> compares. Mixing them up is the most common beginner bug.','Text comparison is case sensitive: <code class="in">"Sah"</code> is not <code class="in">"sah"</code>.'],
+links:[['MDN: Comparison operators','https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators#comparison_operators']]},
+{sec:'Operators',id:'logical',t:'Logical operators: && || !',sub:'combine conditions',kw:'and or not logical && ||',
+p:['<b>&amp;&amp;</b> (and): true only if both sides are true.','<b>||</b> (or): true if at least one side is true.','<b>!</b> (not): flips true to false.'],
+code:`age > 10 && hasTicket    // both needed
+isSat || isSun           // one is enough
+!isRaining               // opposite`,
+try:`<script>
+let age = 12;
+let hasTicket = true;
+console.log(age > 10 && hasTicket);
+console.log(age < 5 || hasTicket);
+console.log(!hasTicket);
+<\/script>`,h:70,
+tips:['Real-world example: you can log in only if the username is right <b>and</b> the password is right.']},
+{sec:'Decisions',id:'if-else',t:'if / else',sub:'make the program choose',kw:'if else else if condition decision',
+p:['<code class="in">if</code> runs a block of code only when the condition is true. <code class="in">else</code> runs when it is not. <code class="in">else if</code> adds more choices.'],
+code:`if (age >= 18) {
+  console.log("Adult");
+} else if (age >= 13) {
+  console.log("Teen");
+} else {
+  console.log("Child");
+}`,
+try:`<script>
+let age = 12;
+if (age >= 18) {
+  console.log("Adult");
+} else if (age >= 13) {
+  console.log("Teen");
+} else {
+  console.log("Child");
+}
+<\/script>`,h:60,
+tips:['Change <code class="in">age</code> and run again.','The condition goes in round brackets, the code in curly brackets.'],
+links:[['MDN: Making decisions','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals'],['W3Schools: JS if else','https://www.w3schools.com/js/js_if_else.asp']]},
+{sec:'Functions',id:'functions',t:'Functions',sub:'a recipe you can reuse',kw:'function call define parameter return',
+p:['A <b>function</b> is a named block of code. You <b>define</b> it once and <b>call</b> it as many times as you like. Analogy: a recipe card.','A <b>parameter</b> is an input (like the ingredient list). <code class="in">return</code> sends a result back.'],
+code:`function sayHi(name) {
+  console.log("Hi " + name);
+}
+sayHi("Sah");
+sayHi("Jack");
+
+function add(a, b) {
+  return a + b;
+}`,
+try:`<script>
+function sayHi(name) {
+  console.log("Hi " + name);
+}
+sayHi("Sah");
+sayHi("Jack");
+
+function add(a, b) {
+  return a + b;
+}
+console.log(add(3, 4));
+<\/script>`,h:70,
+tips:['A function does nothing until you call it with <code class="in">name()</code>.','<code class="in">return</code> ends the function. Code after it does not run.'],
+links:[['MDN: Functions','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions'],['W3Schools: JS Functions','https://www.w3schools.com/js/js_functions.asp']]},
+{sec:'DOM and events',id:'events',t:'Events: react to a click',sub:'addEventListener',kw:'click addEventListener button event',
+p:['An <b>event</b> is something the user does: click, type, move the mouse. Tell JavaScript to run a function when it happens.'],
+code:`document.getElementById("btn").addEventListener("click", function () {
+  alert("Clicked");
+});`,
+try:`<button id="btn">Click me</button>
+<p id="msg">Waiting...</p>
+<script>
+document.getElementById("btn").addEventListener("click", function () {
+  document.getElementById("msg").textContent = "Hello Sah, you clicked!";
+});
+<\/script>`,h:110,
+tips:['Click the button in the result window.','Real-world example: the menu button on a phone opens the menu with a click event.'],
+links:[['MDN: Events','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events'],['W3Schools: JS Events','https://www.w3schools.com/js/js_events.asp']]},
+{sec:'DOM and events',id:'dom-change',t:'Change the page: text, style, class',sub:'textContent, style, classList',kw:'dom style classList toggle textContent',
+p:['Inside the event function you can change the page: <code class="in">textContent</code> changes text, <code class="in">style.color</code> changes a CSS property, <code class="in">classList.toggle("name")</code> adds or removes a class.'],
+try:`<h2 id="title">Hello Jack</h2>
+<button id="btn">Change</button>
+<style>.big { font-size: 34px; color: crimson; }</style>
+<script>
+document.getElementById("btn").addEventListener("click", function () {
+  document.getElementById("title").classList.toggle("big");
+});
+<\/script>`,h:130,
+tips:['Prefer <code class="in">classList.toggle</code>: the look stays in CSS and JavaScript only flips the switch.']},
+{sec:'DOM and events',id:'input',t:'Read what the user typed',sub:'input.value',kw:'input value text field form',
+p:['For an input box, <code class="in">.value</code> gives the text inside. Read it when the button is clicked.'],
+code:`let name = document.getElementById("name").value;`,
+try:`<input id="name" placeholder="Your name">
+<button id="btn">Say hi</button>
+<p id="out"></p>
+<script>
+document.getElementById("btn").addEventListener("click", function () {
+  let name = document.getElementById("name").value;
+  if (name === "") {
+    document.getElementById("out").textContent = "Please type your name.";
+  } else {
+    document.getElementById("out").textContent = "Hello " + name + "!";
+  }
+});
+<\/script>`,h:130,
+tips:['Type a name in the result window and click the button.','The value is always a string, even when the user types digits.']}
+]});
+
+REF.html.push(
+{t:'Page structure',d:'The parts every page has.',items:[
+{n:'Starter page',m:'The skeleton of every HTML page.',s:'<!DOCTYPE html><html><head>...</head><body>...</body></html>',ht:150,t:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My page</title>
+</head>
+<body>
+  <h1>Hello Sah</h1>
+</body>
+</html>`},
+{n:'title',m:'The name shown on the browser tab.',s:'<title>My page</title>',ht:120,t:`<html><head><title>Sah's page</title></head>
+<body><p>Look at the tab name of this page: the small result window has none, but your browser tab shows it.</p></body></html>`},
+{n:'meta charset',m:'Lets the page show all letters and symbols correctly.',s:'<meta charset="UTF-8">',h:`<meta charset="UTF-8">
+<p>Caf\u00e9, na\u00efve, \u00fc, \u00f1</p>`},
+{n:'meta viewport',m:'Makes the page fit phone screens.',s:'<meta name="viewport" content="width=device-width, initial-scale=1.0">',h:`<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<p>Put this in the head of every page.</p>`},
+{n:'link (CSS file)',m:'Connects an external CSS file.',s:'<link rel="stylesheet" href="style.css">',h:`<!-- in the head: -->
+<link rel="stylesheet" href="style.css">
+<p>The file style.css does not exist here, so nothing changes.</p>`},
+{n:'script',m:'Adds JavaScript (inside or from a file).',s:'<script src="script.js"><\/script>',h:`<p id="p">Before</p>
+<script>
+document.getElementById("p").textContent = "After";
+<\/script>`},
+{n:'Comment',m:'A note for you that the browser ignores.',s:'<!-- note -->',h:`<p>You can see me.</p>
+<!-- You cannot see me. -->`}
+]},
+{t:'Text and headings',items:[
+{n:'Headings h1 to h6',m:'Six levels of titles. h1 is the biggest. One h1 per page.',s:'<h1>...</h1> to <h6>',ht:230,h:`<h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3>
+<h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6>`},
+{n:'p (paragraph)',m:'A paragraph of text.',s:'<p>Text</p>',h:`<p>First paragraph.</p>
+<p>Second paragraph.</p>`},
+{n:'br and hr',m:'br is a line break. hr is a horizontal line.',s:'<br>  <hr>',h:`<p>Line one<br>Line two</p>
+<hr>
+<p>After the line</p>`},
+{n:'strong and em',m:'Important (bold) and emphasis (italic).',s:'<strong>...</strong> <em>...</em>',h:`<p>This is <strong>very important</strong> and this is <em>stressed</em>.</p>`},
+{n:'span',m:'A small inline wrapper to style part of a text.',s:'<span class="x">...</span>',h:`<p>My name is <span class="n">Sah</span>.</p>
+<style>.n { color: crimson; font-weight: bold; }</style>`},
+{n:'div',m:'A block wrapper to group things.',s:'<div class="box">...</div>',h:`<div class="box"><h3>Card</h3><p>Group things inside a div.</p></div>
+<style>.box { border: 2px solid royalblue; padding: 10px; }</style>`},
+{n:'blockquote',m:'A quotation.',s:'<blockquote>...</blockquote>',h:`<blockquote>Practice makes progress.</blockquote>`,nt:1},
+{n:'code and pre',m:'code shows code. pre keeps spaces and line breaks.',s:'<pre><code>...</code></pre>',ht:130,h:`<p>Use <code>console.log()</code> to print.</p>
+<pre>line 1
+   line 2 (indented)</pre>`,nt:1},
+{n:'sup, sub, small, mark',m:'Tiny raised or lowered text, small print, highlighted text.',s:'<sup> <sub> <small> <mark>',h:`<p>x<sup>2</sup> and H<sub>2</sub>O</p>
+<p><small>small print</small> <mark>highlighted</mark></p>`,nt:1}
+]},
+{t:'Links and images',items:[
+{n:'a (link)',m:'A link to another page.',s:'<a href="https://example.com">text</a>',h:`<a href="https://example.com">Visit Example</a>`},
+{n:'Open link in new tab',m:'target="_blank" opens a new tab. Add rel for safety.',s:'<a href="..." target="_blank" rel="noopener">',h:`<a href="https://example.com" target="_blank" rel="noopener">New tab</a>`},
+{n:'Link to part of the page',m:'Link to an id on the same page.',s:'<a href="#bottom">...</a>  <div id="bottom">',ht:150,h:`<a href="#bottom">Jump to the bottom</a>
+<div style="height:200px">...</div>
+<h3 id="bottom">The bottom</h3>`,nt:1},
+{n:'Email and phone links',m:'Open the mail or phone app.',s:'<a href="mailto:a@b.com"> <a href="tel:+66000000">',h:`<a href="mailto:sah@example.com">Email Sah</a><br>
+<a href="tel:+66000000000">Call Sah</a>`,nt:1},
+{n:'img',m:'A picture. alt describes it for screen readers and when the picture fails.',s:'<img src="photo.jpg" alt="description">',h:`<img alt="A blue square" width="80" height="80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%232563eb'/%3E%3C/svg%3E">`},
+{n:'Image size',m:'width and height attributes or CSS. max-width keeps it inside the page.',s:'img { max-width: 100%; height: auto; }',c:`img { max-width: 100%; height: auto; }`,h:`<img alt="Blue" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='80'%3E%3Crect width='600' height='80' fill='%232563eb'/%3E%3C/svg%3E">
+<p>Drag the window narrower. The picture shrinks.</p>`},
+{n:'figure and figcaption',m:'A picture with a caption.',s:'<figure><img><figcaption>...</figcaption></figure>',h:`<figure><img alt="" width="60" height="60" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='%23f97316'/%3E%3C/svg%3E"><figcaption>An orange circle</figcaption></figure>`,nt:1},
+{n:'video',m:'Play a video file. controls shows the play button.',s:'<video src="a.mp4" controls></video>',h:`<video controls width="200"></video>
+<p>(No video file here. In your project: src="movie.mp4")</p>`,nt:1},
+{n:'audio',m:'Play a sound file.',s:'<audio src="a.mp3" controls></audio>',h:`<audio controls></audio>
+<p>(In your project: src="song.mp3")</p>`,nt:1},
+{n:'iframe',m:'Show another web page inside your page.',s:'<iframe src="https://..." title="..."></iframe>',h:`<iframe srcdoc="<p style='font-family:Arial'>A tiny page inside a page</p>" title="demo" width="250" height="60"></iframe>`,nt:1}
+]},
+{t:'Lists',items:[
+{n:'ul (bullet list)',m:'An unordered list with bullets.',s:'<ul><li>...</li></ul>',h:`<ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>`},
+{n:'ol (numbered list)',m:'An ordered list with numbers.',s:'<ol><li>...</li></ol>',h:`<ol><li>Wake up</li><li>Code</li><li>Sleep</li></ol>`},
+{n:'Nested list',m:'A list inside a list item.',s:'<li>... <ul>...</ul></li>',h:`<ul><li>Fruit<ul><li>Apple</li><li>Banana</li></ul></li><li>Drinks</li></ul>`,nt:1},
+{n:'Description list',m:'Terms and their meanings.',s:'<dl><dt>term</dt><dd>meaning</dd></dl>',h:`<dl><dt>HTML</dt><dd>Structure</dd><dt>CSS</dt><dd>Style</dd></dl>`,nt:1},
+{n:'Style the bullets',m:'list-style changes or removes the bullets. Used for menus.',s:'list-style: none;',c:`ul { list-style: none; padding: 0; }
+li { padding: 4px 0; }`,h:`<ul><li>Home</li><li>About</li><li>Contact</li></ul>`}
+]},
+{t:'Tables',items:[
+{n:'Basic table',m:'Rows (tr), header cells (th) and data cells (td).',s:'<table><tr><th>..</th></tr><tr><td>..</td></tr></table>',ht:130,h:`<table border="1" cellpadding="6">
+  <tr><th>Name</th><th>Age</th></tr>
+  <tr><td>Sah</td><td>30</td></tr>
+  <tr><td>Jack</td><td>12</td></tr>
+</table>`},
+{n:'thead, tbody, tfoot',m:'Group the head, body and footer rows.',s:'<thead> <tbody> <tfoot>',ht:150,h:`<table border="1" cellpadding="6">
+  <thead><tr><th>Item</th><th>Price</th></tr></thead>
+  <tbody><tr><td>Pen</td><td>10</td></tr><tr><td>Book</td><td>50</td></tr></tbody>
+  <tfoot><tr><td>Total</td><td>60</td></tr></tfoot>
+</table>`,nt:1},
+{n:'colspan and rowspan',m:'Make a cell cover several columns or rows.',s:'<td colspan="2">  <td rowspan="2">',ht:130,h:`<table border="1" cellpadding="6">
+  <tr><td colspan="2">Wide cell</td></tr>
+  <tr><td>A</td><td>B</td></tr>
+</table>`,nt:1},
+{n:'caption',m:'A title for the table.',s:'<caption>...</caption>',h:`<table border="1" cellpadding="6"><caption>Scores</caption><tr><td>Sah</td><td>10</td></tr></table>`,nt:1},
+{n:'Style a table with CSS',m:'border-collapse joins the lines. Add padding and a header color.',s:'table { border-collapse: collapse; }',c:`table { border-collapse: collapse; }
+th, td { border: 1px solid #94a3b8; padding: 6px 12px; }
+th { background: #dbe8ff; }`,h:`<table><tr><th>Name</th><th>Score</th></tr><tr><td>Sah</td><td>10</td></tr><tr><td>Jack</td><td>8</td></tr></table>`,ht:130,nt:1}
+]},
+{t:'Forms and inputs',d:'Tags used to collect information from the user.',items:[
+{n:'form',m:'The wrapper for inputs. action is where the data goes.',s:'<form action="/send" method="post">...</form>',h:`<form onsubmit="return false">
+  <input placeholder="Your name">
+  <button>Send</button>
+</form>`,nt:1},
+{n:'label and input text',m:'A label tells what the input is for. for matches the input id.',s:'<label for="n">Name</label><input id="n" type="text">',h:`<label for="n">Name</label>
+<input id="n" type="text" placeholder="Sah">`,nt:1},
+{n:'input types',m:'type changes what the box accepts: email, password, number, date, color, range.',s:'<input type="email"> <input type="password"> <input type="number">',ht:260,h:`<p><input type="email" placeholder="email"></p>
+<p><input type="password" placeholder="password"></p>
+<p><input type="number" value="3"></p>
+<p><input type="date"></p>
+<p><input type="color" value="#2563eb"> <input type="range"></p>`,nt:1},
+{n:'checkbox',m:'Tick box. Many can be chosen.',s:'<input type="checkbox">',h:`<label><input type="checkbox" checked> HTML</label>
+<label><input type="checkbox"> CSS</label>`,nt:1},
+{n:'radio',m:'Round buttons. Only one with the same name can be chosen.',s:'<input type="radio" name="g" value="a">',h:`<label><input type="radio" name="size" checked> Small</label>
+<label><input type="radio" name="size"> Large</label>`,nt:1},
+{n:'textarea',m:'A big box for many lines of text.',s:'<textarea rows="3"></textarea>',h:`<textarea rows="3" cols="30">Write here</textarea>`,nt:1},
+{n:'select and option',m:'A drop-down list.',s:'<select><option>..</option></select>',h:`<select>
+  <option>Bangkok</option>
+  <option>Chiang Mai</option>
+</select>`,nt:1},
+{n:'button',m:'A clickable button. type="submit" sends the form.',s:'<button type="submit">Send</button>',h:`<button>Click me</button>`,nt:1},
+{n:'placeholder, required, value',m:'Hint text, must-fill rule, start value.',s:'<input placeholder="..." required value="...">',h:`<form onsubmit="return false">
+<input placeholder="Required name" required>
+<button>Send</button></form>
+<p>Press Send with an empty box.</p>`,nt:1},
+{n:'fieldset and legend',m:'Group related inputs with a title.',s:'<fieldset><legend>..</legend></fieldset>',h:`<fieldset><legend>Contact</legend><input placeholder="Phone"></fieldset>`,nt:1}
+]},
+{t:'Page layout tags',d:'Tags with a meaning. Use them instead of many divs.',items:[
+{n:'header',m:'The top of the page or of a section.',s:'<header>...</header>',h:`<header><h2>My site</h2></header>
+<style>header { background: #dbe8ff; padding: 6px 12px; }</style>`,nt:1},
+{n:'nav',m:'A group of navigation links.',s:'<nav><a href="..">..</a></nav>',h:`<nav><a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a></nav>`,nt:1},
+{n:'main',m:'The main content. Only one per page.',s:'<main>...</main>',h:`<main><p>The main content goes here.</p></main>
+<style>main { border: 2px dashed gray; padding: 8px; }</style>`,nt:1},
+{n:'section and article',m:'section is a topic part. article is something that can stand alone (a blog post).',s:'<section> <article>',h:`<section><h3>News</h3><article><h4>Post 1</h4><p>Text</p></article></section>
+<style>section { border: 2px solid #94a3b8; padding: 8px; } article { background: #f1f5f9; padding: 6px; }</style>`,ht:180,nt:1},
+{n:'aside',m:'Side content, such as a sidebar.',s:'<aside>...</aside>',h:`<aside>Related links...</aside>
+<style>aside { background: lightyellow; padding: 8px; width: 150px; }</style>`,nt:1},
+{n:'footer',m:'The bottom of the page or of a section.',s:'<footer>...</footer>',h:`<footer>Made by Sah</footer>
+<style>footer { background: #0f172a; color: white; padding: 8px; }</style>`,nt:1}
+]},
+{t:'Attributes everyone uses',items:[
+{n:'class',m:'A group name that CSS and JavaScript can use. Many tags can share one.',s:'<p class="note">',h:`<p class="note">Hi</p><p class="note">Jack</p>
+<style>.note { color: crimson; }</style>`},
+{n:'id',m:'A unique name. Used for CSS, links and JavaScript.',s:'<h1 id="title">',h:`<h1 id="title">Sah</h1>
+<style>#title { color: royalblue; }</style>`},
+{n:'style (inline)',m:'CSS written directly in one tag.',s:'<p style="color: red;">',h:`<p style="color: red; font-size: 24px;">Inline style</p>`},
+{n:'title attribute',m:'A small tip shown when the mouse stays on the tag.',s:'<span title="tip">',h:`<span title="I am a tip">Hover over me</span>`,nt:1},
+{n:'data- attributes',m:'Your own extra information on a tag. JavaScript can read it.',s:'<div data-id="7">',h:`<button data-name="Sah" id="b">Say hi</button>
+<script>
+b.onclick = () => console.log("Hi " + b.dataset.name);
+<\/script>`,nt:1},
+{n:'hidden',m:'Hides a tag.',s:'<p hidden>',h:`<p>You can see me.</p><p hidden>You cannot see me.</p>`,nt:1}
+]}
+);
+
+REF.css.push(
+{t:'Ways to add CSS',items:[
+{n:'Inline style',m:'CSS inside one tag. Quick test only.',s:'<p style="color: red;">',h:`<p style="color: crimson; font-size: 22px;">Inline</p>`},
+{n:'Internal style tag',m:'CSS in a style tag in the head. Good for one page.',s:'<style> p { color: red; } </style>',c:`p { color: seagreen; }`,h:`<p>Internal CSS</p>`},
+{n:'External file',m:'A separate .css file linked in the head. Best for many pages.',s:'<link rel="stylesheet" href="style.css">',h:`<!-- in the head -->
+<link rel="stylesheet" href="style.css">
+<p>The file does not exist in this box. In your project it holds all your CSS.</p>`},
+{n:'CSS comment',m:'A note the browser ignores.',s:'/* note */',c:`/* this line is a comment */
+p { color: royalblue; /* and this */ }`,h:`<p>Comments are invisible.</p>`},
+{n:'@import',m:'Load another CSS file from inside CSS (for example a Google font).',s:'@import url("other.css");',h:`<p>Used at the very top of a CSS file. Prefer the link tag: it loads faster.</p>`,nt:1}
+]},
+{t:'Selectors',d:'Choose which tags to style.',items:[
+{n:'Tag selector',m:'Styles every tag with that name.',s:'p { }',c:`p { color: royalblue; }`,h:`<p>One</p><p>Two</p><h3>Not me</h3>`},
+{n:'Class selector',m:'Styles tags with class="name". Starts with a dot.',s:'.card { }',c:`.card { background: #dbe8ff; padding: 6px; }`,h:`<p class="card">Styled</p><p>Plain</p><p class="card">Styled</p>`},
+{n:'ID selector',m:'Styles the one tag with id="name". Starts with a hash.',s:'#title { }',c:`#title { color: crimson; }`,h:`<h2 id="title">Only me</h2><h2>Not me</h2>`},
+{n:'Universal selector',m:'Matches every tag.',s:'* { }',c:`* { border: 1px dotted gray; margin: 4px; }`,h:`<h3>Title</h3><p>Text</p>`},
+{n:'Group selector',m:'Same style for several selectors, separated by commas.',s:'h1, h2, p { }',c:`h2, p { color: seagreen; }`,h:`<h2>Heading</h2><p>Paragraph</p><span>Span</span>`,nt:1},
+{n:'Descendant selector',m:'A tag anywhere inside another. A space between.',s:'.menu a { }',c:`.menu a { color: crimson; }`,h:`<div class="menu"><a href="#">In menu</a></div><a href="#">Outside</a>`,nt:1},
+{n:'Child selector',m:'Only a direct child. Uses >.',s:'ul > li { }',c:`ul > li { color: crimson; }`,h:`<ul><li>Direct</li><li>Direct<ol><li>Not direct</li></ol></li></ul>`,nt:1},
+{n:'Adjacent sibling',m:'The tag right after another. Uses +.',s:'h2 + p { }',c:`h2 + p { color: crimson; }`,h:`<h2>Title</h2><p>Styled (right after)</p><p>Not styled</p>`,nt:1},
+{n:'Attribute selector',m:'Tags that have an attribute value.',s:'input[type="text"] { }',c:`input[type="text"] { background: lightyellow; }`,h:`<input type="text" placeholder="text"> <input type="email" placeholder="email">`,nt:1},
+{n:'Two classes together',m:'A tag with both classes. No space.',s:'.a.b { }',c:`.a.b { color: crimson; }`,h:`<p class="a">a only</p><p class="a b">a and b</p>`,nt:1}
+]},
+{t:'Colors',items:[
+{n:'color',m:'Text color.',s:'color: tomato;',c:`p { color: tomato; }`,h:`<p>Colored text</p>`},
+{n:'background-color',m:'Background color.',s:'background-color: lightyellow;',c:`p { background-color: lightyellow; }`,h:`<p>Background</p>`},
+{n:'Hex color',m:'#RRGGBB: red, green, blue in two digits each.',s:'color: #2563eb;',c:`p { color: #2563eb; }`,h:`<p>#2563eb</p>`},
+{n:'rgb()',m:'Red, green, blue from 0 to 255.',s:'color: rgb(37, 99, 235);',c:`p { color: rgb(37, 99, 235); }`,h:`<p>rgb(37, 99, 235)</p>`},
+{n:'rgba() transparency',m:'Add a 4th number from 0 (see-through) to 1 (solid).',s:'background: rgba(37, 99, 235, 0.3);',c:`div { background: rgba(37, 99, 235, 0.3); padding: 14px; }`,h:`<div>30% blue</div>`,nt:1},
+{n:'hsl()',m:'Hue (0-360), saturation %, lightness %. Easy to make lighter or darker.',s:'color: hsl(220, 80%, 50%);',c:`p { color: hsl(220, 80%, 50%); }`,h:`<p>hsl(220, 80%, 50%)</p>`,nt:1},
+{n:'opacity',m:'Makes the whole tag see-through (0 to 1).',s:'opacity: 0.5;',c:`div { background: royalblue; color: white; padding: 12px; opacity: 0.5; }`,h:`<div>Half visible</div>`,nt:1},
+{n:'currentColor',m:'Uses the tag\'s text color. Handy for borders and icons.',s:'border: 2px solid currentColor;',c:`p { color: crimson; border: 2px solid currentColor; padding: 6px; }`,h:`<p>Border follows text color</p>`,nt:1}
+]},
+{t:'Fonts and text',items:[
+{n:'font-family',m:'The font. End with a generic family.',s:'font-family: Arial, sans-serif;',c:`p { font-family: Georgia, serif; font-size: 22px; }`,h:`<p>Serif font</p>`},
+{n:'font-size',m:'Text size.',s:'font-size: 24px;',c:`p { font-size: 28px; }`,h:`<p>Big text</p>`},
+{n:'font-weight',m:'Thin to bold: 100-900, normal, bold.',s:'font-weight: bold;',c:`.a { font-weight: 300; } .b { font-weight: 700; }`,h:`<p class="a">Light 300</p><p class="b">Bold 700</p>`},
+{n:'font-style',m:'Italic text.',s:'font-style: italic;',c:`p { font-style: italic; }`,h:`<p>Slanted</p>`},
+{n:'line-height',m:'Space between lines. A plain number like 1.5 is best.',s:'line-height: 1.6;',c:`p { line-height: 1.8; width: 220px; }`,h:`<p>Taller line spacing makes long text easier to read. Try changing the number.</p>`,nt:1},
+{n:'text-align',m:'left, center, right or justify.',s:'text-align: center;',c:`p { text-align: center; background: #dbe8ff; }`,h:`<p>Centered</p>`},
+{n:'text-decoration',m:'Underline, line-through or none (remove a link underline).',s:'text-decoration: underline;',c:`.a { text-decoration: underline; } .b { text-decoration: line-through; } a { text-decoration: none; }`,h:`<p class="a">Underline</p><p class="b">Line through</p><a href="#">Link without underline</a>`,nt:1},
+{n:'text-transform',m:'UPPERCASE, lowercase or Capitalize.',s:'text-transform: uppercase;',c:`p { text-transform: uppercase; }`,h:`<p>hello sah</p>`,nt:1},
+{n:'letter-spacing',m:'Space between letters.',s:'letter-spacing: 3px;',c:`p { letter-spacing: 4px; }`,h:`<p>Spaced letters</p>`,nt:1},
+{n:'text-overflow ellipsis',m:'Cut long text with three dots.',s:'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',c:`p { width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid gray; }`,h:`<p>This text is much too long for the box</p>`,nt:1},
+{n:'Google font',m:'Use a font from Google Fonts (link in head, then font-family).',s:'font-family: "Roboto", sans-serif;',h:`<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<p style="font-family:'Roboto',sans-serif;font-size:22px">Roboto font</p>`}
+]},
+{t:'Units',items:[
+{n:'px',m:'Pixels. A fixed size.',s:'width: 200px;',c:`div { width: 200px; background: #dbe8ff; padding: 8px; }`,h:`<div>200px wide</div>`},
+{n:'rem',m:'A multiple of the page font size (16px normally).',s:'font-size: 1.5rem;',c:`p { font-size: 1.5rem; }`,h:`<p>1.5rem = 24px</p>`},
+{n:'em',m:'A multiple of the parent\'s font size.',s:'padding: 1em;',c:`div { font-size: 20px; padding: 1em; background: #dbe8ff; }`,h:`<div>1em = 20px here</div>`,nt:1},
+{n:'% (percent)',m:'A part of the parent\'s size.',s:'width: 50%;',c:`div { width: 50%; background: #dbe8ff; padding: 8px; }`,h:`<div>Half of the parent</div>`,nt:1},
+{n:'vw and vh',m:'1% of the screen width or height.',s:'height: 50vh;',c:`div { height: 50vh; background: #dbe8ff; }`,h:`<div>50vh tall</div>`,nt:1},
+{n:'calc()',m:'Do math with mixed units.',s:'width: calc(100% - 40px);',c:`div { width: calc(100% - 60px); background: #dbe8ff; padding: 8px; }`,h:`<div>100% minus 60px</div>`,nt:1},
+{n:'min(), max(), clamp()',m:'clamp(min, ideal, max) keeps a size between two limits.',s:'font-size: clamp(1rem, 4vw, 2rem);',c:`h2 { font-size: clamp(1rem, 6vw, 2.2rem); }`,h:`<h2>Fluid heading</h2><p>Drag the window width.</p>`,nt:1}
+]},
+{t:'Box model',items:[
+{n:'width and height',m:'Size of the content area.',s:'width: 200px; height: 80px;',c:`div { width: 200px; height: 80px; background: #dbe8ff; }`,h:`<div>Box</div>`},
+{n:'padding',m:'Space inside, between content and border.',s:'padding: 10px 20px;',c:`div { padding: 10px 30px; background: #dbe8ff; }`,h:`<div>Padding</div>`},
+{n:'margin',m:'Space outside the border.',s:'margin: 20px;',c:`div { margin: 20px; background: #dbe8ff; }`,h:`<div>Margin</div><div>Next</div>`},
+{n:'margin auto (center)',m:'Center a box that has a width.',s:'margin: 0 auto;',c:`div { width: 160px; margin: 0 auto; background: #dbe8ff; text-align: center; }`,h:`<div>Centered</div>`},
+{n:'box-sizing',m:'border-box: width includes padding and border.',s:'box-sizing: border-box;',c:`div { box-sizing: border-box; width: 200px; padding: 20px; border: 4px solid royalblue; }`,h:`<div>Exactly 200px</div>`},
+{n:'max-width and min-height',m:'Limits: never wider or shorter than this.',s:'max-width: 400px; min-height: 100px;',c:`div { max-width: 300px; min-height: 80px; background: #dbe8ff; }`,h:`<div>Narrow the window: it shrinks, but never grows over 300px.</div>`,nt:1},
+{n:'Margin and padding sides',m:'Set one side: -top, -right, -bottom, -left.',s:'margin-top: 30px; padding-left: 20px;',c:`div { margin-top: 30px; padding-left: 40px; background: #dbe8ff; }`,h:`<div>One side only</div>`}
+]},
+{t:'Border',items:[
+{n:'border',m:'Width, style and color in one line.',s:'border: 2px solid royalblue;',c:`div { border: 3px solid royalblue; padding: 10px; }`,h:`<div>Bordered</div>`},
+{n:'border-style',m:'solid, dashed, dotted, double, none.',s:'border-style: dashed;',c:`div { border: 3px dashed tomato; padding: 8px; margin: 6px 0; } .d { border-style: dotted; } .e { border-style: double; }`,h:`<div>dashed</div><div class="d">dotted</div><div class="e">double</div>`,ht:210},
+{n:'border-width and color',m:'Set each part by itself.',s:'border-width: 4px; border-color: green;',c:`div { border-style: solid; border-width: 4px; border-color: seagreen; padding: 10px; }`,h:`<div>Parts</div>`},
+{n:'One side border',m:'border-top, border-right, border-bottom, border-left.',s:'border-bottom: 3px solid gray;',c:`div { border-bottom: 4px solid crimson; padding: 8px; }`,h:`<div>Underlined box</div>`},
+{n:'border-radius',m:'Round corners. 50% makes a circle from a square.',s:'border-radius: 12px;',c:`.a { width:80px; height:50px; border:3px solid royalblue; border-radius: 14px; margin-bottom:8px } .b { width:70px; height:70px; background:tomato; border-radius:50% }`,h:`<div class="a"></div><div class="b"></div>`,ht:200},
+{n:'outline',m:'A line outside the border that does not change the size. Used for focus.',s:'outline: 2px solid orange;',c:`div { outline: 3px solid orange; outline-offset: 4px; padding: 8px; margin: 8px; }`,h:`<div>Outline</div>`,nt:1}
+]},
+{t:'Drop shadow',d:'The shadow properties: box-shadow, text-shadow and filter: drop-shadow.',items:[
+{n:'box-shadow',m:'A shadow behind a box: x, y, blur, color.',s:'box-shadow: 4px 6px 10px rgba(0,0,0,.3);',c:`.card { width: 160px; padding: 16px; margin: 10px; background: white; box-shadow: 4px 6px 10px rgba(0,0,0,.3); }`,h:`<div class="card">Card with shadow</div>`,nt:1},
+{n:'box-shadow with spread',m:'A 4th number grows or shrinks the shadow.',s:'box-shadow: 0 0 0 6px #bfdbfe;',c:`.card { width: 140px; padding: 14px; margin: 12px; background: white; box-shadow: 0 0 0 6px #bfdbfe; }`,h:`<div class="card">Soft ring</div>`,nt:1},
+{n:'Soft modern shadow',m:'Low opacity and big blur looks natural.',s:'box-shadow: 0 10px 30px rgba(0,0,0,.12);',c:`.card { width: 160px; padding: 16px; margin: 14px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }`,h:`<div class="card">Soft card</div>`,nt:1},
+{n:'inset shadow',m:'A shadow inside the box.',s:'box-shadow: inset 0 2px 8px rgba(0,0,0,.3);',c:`.card { width: 160px; padding: 16px; margin: 10px; background: #f1f5f9; box-shadow: inset 0 2px 8px rgba(0,0,0,.3); }`,h:`<div class="card">Pressed in</div>`,nt:1},
+{n:'Many shadows',m:'Separate with commas.',s:'box-shadow: 0 0 0 3px white, 0 0 0 6px royalblue;',c:`.card { width: 120px; padding: 14px; margin: 14px; background: white; box-shadow: 0 0 0 3px white, 0 0 0 6px royalblue; }`,h:`<div class="card">Two rings</div>`,nt:1},
+{n:'text-shadow',m:'A shadow behind text.',s:'text-shadow: 2px 2px 4px gray;',c:`h2 { text-shadow: 3px 3px 5px rgba(0,0,0,.4); font-size: 34px; }`,h:`<h2>Shadow text</h2>`,nt:1},
+{n:'filter: drop-shadow',m:'A shadow that follows the real shape (works with transparent images).',s:'filter: drop-shadow(4px 4px 4px gray);',c:`.shape { width: 60px; height: 60px; background: tomato; clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(4px 4px 4px rgba(0,0,0,.5)); margin: 10px; }`,h:`<div class="shape"></div>`,nt:1}
+]},
+{t:'Backgrounds and gradients',items:[
+{n:'background-color',m:'A solid color.',s:'background-color: #dbe8ff;',c:`div { background-color: #dbe8ff; padding: 14px; }`,h:`<div>Color</div>`},
+{n:'background-image: url()',m:'A picture behind the content.',s:'background-image: url("photo.jpg");',c:`div { height: 90px; background-color: #2563eb; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='3' fill='white'/%3E%3C/svg%3E"); }`,h:`<div></div>`},
+{n:'background-size',m:'cover fills the box. contain shows the whole picture.',s:'background-size: cover;',c:`div { height: 90px; background-image: linear-gradient(135deg,#f97316,#db2777); background-size: cover; }`,h:`<div></div>`},
+{n:'background-position',m:'Where the picture sits.',s:'background-position: center;',c:`div { height: 90px; background: #dbe8ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='30' height='30' fill='%232563eb'/%3E%3C/svg%3E") no-repeat; background-position: center; }`,h:`<div></div>`},
+{n:'background-repeat',m:'repeat, no-repeat, repeat-x, repeat-y.',s:'background-repeat: no-repeat;',c:`div { height: 90px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Crect width='24' height='24' fill='%232563eb'/%3E%3C/svg%3E"); background-repeat: repeat-x; }`,h:`<div></div>`},
+{n:'linear-gradient',m:'Fade between colors in a line.',s:'background: linear-gradient(to right, blue, purple);',c:`div { height: 80px; background: linear-gradient(to right, #2563eb, #7c3aed); }`,h:`<div></div>`},
+{n:'Gradient with angle and stops',m:'Use degrees and color positions.',s:'linear-gradient(45deg, red 0%, yellow 50%, green 100%)',c:`div { height: 80px; background: linear-gradient(45deg, tomato 0%, gold 50%, seagreen 100%); }`,h:`<div></div>`,nt:1},
+{n:'radial-gradient',m:'Fade from the center outward.',s:'background: radial-gradient(circle, white, royalblue);',c:`div { height: 90px; background: radial-gradient(circle, white, royalblue); }`,h:`<div></div>`,nt:1},
+{n:'Dark overlay on a photo',m:'A transparent gradient above the picture makes text readable.',s:'background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url(...)',c:`div { height: 90px; color: white; display: grid; place-items: center; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), linear-gradient(135deg,#f97316,#db2777); }`,h:`<div>White text</div>`,nt:1},
+{n:'background shorthand',m:'Many background parts in one line.',s:'background: #eee url(a.png) no-repeat center / cover;',c:`div { height: 80px; background: #dbe8ff linear-gradient(90deg, transparent, rgba(37,99,235,.5)) no-repeat center / cover; }`,h:`<div></div>`,nt:1}
+]}
+);
+
+REF.css.push(
+{t:'Display and overflow',items:[
+{n:'display: block',m:'Takes the full row. div, p, h1 are block by default.',s:'display: block;',c:`span { display: block; background: #dbe8ff; margin: 4px 0; }`,h:`<span>One</span><span>Two</span>`},
+{n:'display: inline',m:'Stays in the line. Width and height are ignored.',s:'display: inline;',c:`div { display: inline; background: #dbe8ff; }`,h:`<div>One</div><div>Two</div>`},
+{n:'display: inline-block',m:'Stays in the line, but width and height work.',s:'display: inline-block;',c:`span { display: inline-block; width: 90px; height: 40px; background: #dbe8ff; margin: 4px; }`,h:`<span>One</span><span>Two</span>`},
+{n:'display: none',m:'Removes the tag completely.',s:'display: none;',c:`.x { display: none; }`,h:`<p>Visible</p><p class="x">Hidden</p>`},
+{n:'visibility: hidden',m:'Hides the tag but keeps its space.',s:'visibility: hidden;',c:`.x { visibility: hidden; }`,h:`<p>Visible</p><p class="x">Hidden</p><p>The gap stays</p>`,nt:1},
+{n:'overflow',m:'What to do when content is bigger than the box: hidden, scroll, auto.',s:'overflow: auto;',c:`div { width: 150px; height: 60px; border: 2px solid gray; overflow: auto; }`,h:`<div>This text is longer than the little box, so a scrollbar appears. Keep reading to scroll.</div>`,nt:1},
+{n:'cursor',m:'The mouse pointer shape.',s:'cursor: pointer;',c:`button { cursor: pointer; padding: 8px 16px; }`,h:`<button>Hover me (hand)</button>`,nt:1}
+]},
+{t:'Position and z-index',items:[
+{n:'position: static',m:'The default. top/left do nothing.',s:'position: static;',c:`div { position: static; top: 30px; background: #dbe8ff; }`,h:`<div>Static</div>`},
+{n:'position: relative',m:'Move from the normal place. Also the base for absolute children.',s:'position: relative; top: 10px; left: 30px;',c:`div { position: relative; top: 10px; left: 40px; width: 120px; background: #dbe8ff; }`,h:`<div>Relative</div>`},
+{n:'position: absolute',m:'Placed from the nearest positioned parent.',s:'position: absolute; top: 0; right: 0;',c:`.p { position: relative; height: 90px; background: #dbe8ff; } .c { position: absolute; top: 8px; right: 8px; background: tomato; color: white; padding: 6px; }`,h:`<div class="p">Parent<div class="c">Badge</div></div>`},
+{n:'position: fixed',m:'Stays in the window when you scroll.',s:'position: fixed; bottom: 10px; right: 10px;',c:`.f { position: fixed; bottom: 8px; right: 8px; background: royalblue; color: white; padding: 8px; border-radius: 8px; }`,h:`<div class="f">Chat</div><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p>`},
+{n:'position: sticky',m:'Normal, then sticks at a point while scrolling.',s:'position: sticky; top: 0;',c:`h3 { position: sticky; top: 0; background: royalblue; color: white; margin: 0; padding: 6px; }`,h:`<h3>Sticky title</h3><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p><p>Scroll</p>`},
+{n:'top, right, bottom, left, inset',m:'Distance from the edges. inset sets all four.',s:'inset: 0;',c:`.p { position: relative; height: 90px; background: #dbe8ff; } .c { position: absolute; inset: 10px; background: rgba(37,99,235,.4); }`,h:`<div class="p"><div class="c"></div></div>`,nt:1},
+{n:'z-index',m:'Which box is in front. Bigger is in front. Needs position.',s:'z-index: 5;',c:`.w { position: relative; height: 100px; } .a, .b { position: absolute; width: 80px; height: 60px; } .a { background: tomato; z-index: 2; left: 0; top: 0 } .b { background: royalblue; z-index: 1; left: 40px; top: 20px }`,h:`<div class="w"><div class="a">A</div><div class="b">B</div></div>`}
+]},
+{t:'Flexbox',items:[
+{n:'display: flex',m:'Children sit in a row.',s:'display: flex;',c:`.c { display: flex; } .c div { background: #dbe8ff; border: 2px solid royalblue; padding: 12px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div></div>`},
+{n:'flex-direction',m:'row or column.',s:'flex-direction: column;',c:`.c { display: flex; flex-direction: column; } .c div { background: #dbe8ff; padding: 8px; margin: 2px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div></div>`,ht:170},
+{n:'justify-content',m:'Place items along the main direction.',s:'justify-content: space-between;',c:`.c { display: flex; justify-content: space-between; } .c div { background: #dbe8ff; padding: 10px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div></div>`},
+{n:'align-items',m:'Place items across the main direction.',s:'align-items: center;',c:`.c { display: flex; align-items: center; height: 100px; border: 2px dashed gray; gap: 8px; } .c div { background: #dbe8ff; padding: 10px; }`,h:`<div class="c"><div>1</div><div>2<br>tall</div><div>3</div></div>`},
+{n:'Center anything',m:'justify-content and align-items center: the classic trick.',s:'display: flex; justify-content: center; align-items: center;',c:`.c { display: flex; justify-content: center; align-items: center; height: 110px; background: #dbe8ff; }`,h:`<div class="c"><b>Centered</b></div>`},
+{n:'gap',m:'Space between items.',s:'gap: 16px;',c:`.c { display: flex; gap: 20px; } .c div { background: #dbe8ff; padding: 10px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div></div>`},
+{n:'flex-wrap',m:'Items go to the next line when full.',s:'flex-wrap: wrap;',c:`.c { display: flex; flex-wrap: wrap; gap: 6px; } .c div { width: 90px; background: #dbe8ff; padding: 10px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>`,ht:170},
+{n:'flex: 1 (grow)',m:'The item takes the free space.',s:'flex: 1;',c:`.c { display: flex; gap: 6px; } .c div { background: #dbe8ff; padding: 10px; } .g { flex: 1; }`,h:`<div class="c"><div>Fixed</div><div class="g">Grows</div><div>Fixed</div></div>`},
+{n:'align-self and order',m:'One item behaves differently, or changes place.',s:'align-self: flex-end; order: -1;',c:`.c { display: flex; height: 90px; gap: 6px; border: 2px dashed gray; } .c div { background: #dbe8ff; padding: 8px; } .e { align-self: flex-end; } .f { order: -1; }`,h:`<div class="c"><div>1</div><div class="e">2 (end)</div><div class="f">3 (first)</div></div>`,nt:1},
+{n:'flex-shrink and flex-basis',m:'basis is the start size. shrink 0 stops squeezing.',s:'flex: 0 0 120px;',c:`.c { display: flex; width: 220px; border: 2px dashed gray; } .c div { background: #dbe8ff; padding: 8px; } .k { flex: 0 0 120px; }`,h:`<div class="c"><div class="k">Fixed 120</div><div>Squeezed</div></div>`,nt:1}
+]},
+{t:'Grid',items:[
+{n:'display: grid',m:'Rows and columns.',s:'display: grid;',c:`.c { display: grid; } .c div { background: #dbe8ff; border: 1px solid royalblue; padding: 8px; }`,h:`<div class="c"><div>1</div><div>2</div></div>`},
+{n:'grid-template-columns',m:'Define the columns. fr is a share of free space.',s:'grid-template-columns: 1fr 2fr 1fr;',c:`.c { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 6px; } .c div { background: #dbe8ff; padding: 10px; text-align: center; }`,h:`<div class="c"><div>1fr</div><div>2fr</div><div>1fr</div></div>`},
+{n:'repeat()',m:'A short way to write many equal columns.',s:'grid-template-columns: repeat(3, 1fr);',c:`.c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .c div { background: #dbe8ff; padding: 10px; text-align: center; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>`,ht:130},
+{n:'grid gap',m:'Space between rows and columns (row-gap, column-gap).',s:'gap: 12px 24px;',c:`.c { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; } .c div { background: #dbe8ff; padding: 8px; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div><div>4</div></div>`,ht:150},
+{n:'grid-template-rows',m:'Define the row heights.',s:'grid-template-rows: auto 1fr auto;',c:`.c { display: grid; grid-template-rows: auto 1fr auto; height: 140px; gap: 4px; } .c div { background: #dbe8ff; padding: 6px; }`,h:`<div class="c"><div>Header</div><div>Main</div><div>Footer</div></div>`,ht:170},
+{n:'grid-template-areas',m:'Draw the layout with names.',s:'grid-template-areas: "a a" "b c";',c:`.c { display: grid; gap: 4px; grid-template-columns: 70px 1fr; grid-template-areas: "h h" "s m"; } .c div { background: #dbe8ff; padding: 8px; } .h{grid-area:h} .s{grid-area:s} .m{grid-area:m}`,h:`<div class="c"><div class="h">Header</div><div class="s">Side</div><div class="m">Main</div></div>`,ht:150},
+{n:'auto-fit and minmax',m:'Columns that appear and disappear by themselves.',s:'repeat(auto-fit, minmax(100px, 1fr))',c:`.c { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); } .c div { background: #dbe8ff; padding: 10px; text-align: center; }`,h:`<div class="c"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>`,ht:170},
+{n:'grid-column span',m:'One item covers several columns or rows.',s:'grid-column: span 2;',c:`.c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .c div { background: #dbe8ff; padding: 10px; } .w { grid-column: span 2; background: #bfdbfe !important; }`,h:`<div class="c"><div class="w">Wide</div><div>2</div><div>3</div><div>4</div><div>5</div></div>`,ht:140,nt:1},
+{n:'place-items',m:'Center content inside each cell (or the whole page).',s:'place-items: center;',c:`.c { display: grid; place-items: center; height: 100px; background: #dbe8ff; }`,h:`<div class="c">Centered</div>`}
+]},
+{t:'Media queries',items:[
+{n:'max-width',m:'Rules for screens this wide or narrower.',s:'@media (max-width: 600px) { ... }',c:`body { background: #dbe8ff; } @media (max-width: 400px) { body { background: lightyellow; } }`,h:`<p>Drag the window narrower than 400px.</p>`},
+{n:'min-width',m:'Rules for screens this wide or wider (mobile first).',s:'@media (min-width: 768px) { ... }',c:`p { color: crimson; } @media (min-width: 400px) { p { color: seagreen; } }`,h:`<p>Green when wider than 400px.</p>`},
+{n:'Range of widths',m:'Combine with and.',s:'@media (min-width: 300px) and (max-width: 500px)',c:`@media (min-width: 300px) and (max-width: 500px) { p { background: gold; } }`,h:`<p>Yellow only between 300px and 500px.</p>`,nt:1},
+{n:'orientation',m:'portrait (tall) or landscape (wide).',s:'@media (orientation: landscape)',c:`@media (orientation: landscape) { p { color: seagreen; } } @media (orientation: portrait) { p { color: crimson; } }`,h:`<p>Green if wider than tall.</p>`,nt:1},
+{n:'prefers-color-scheme',m:'Dark mode: does the user like dark or light?',s:'@media (prefers-color-scheme: dark)',c:`p { color: black; } @media (prefers-color-scheme: dark) { body { background: #0f172a; } p { color: white; } }`,h:`<p>Changes with your system theme.</p>`,nt:1},
+{n:'prefers-reduced-motion',m:'The user asked for less animation.',s:'@media (prefers-reduced-motion: reduce)',c:`@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }`,h:`<p>Turn off animations for these users.</p>`,nt:1},
+{n:'print',m:'Special rules when the page is printed.',s:'@media print { nav { display: none; } }',c:`@media print { p { color: black; } }`,h:`<p>Used when you press Print.</p>`,nt:1}
+]},
+{t:'Pseudo-classes',d:'A state of a tag, written with one colon.',items:[
+{n:':hover',m:'When the mouse is over it.',s:'a:hover { }',c:`button { padding: 10px 18px; border: 0; background: #2563eb; color: white; border-radius: 8px; } button:hover { background: #1e40af; }`,h:`<button>Hover me</button>`},
+{n:':focus',m:'When an input is selected (clicked or tabbed).',s:'input:focus { }',c:`input { padding: 8px; border: 2px solid #cbd5e1; outline: none; } input:focus { border-color: royalblue; }`,h:`<input placeholder="Click me">`,nt:1},
+{n:':active',m:'While the mouse button is pressed.',s:'button:active { }',c:`button:active { transform: scale(.9); } button { padding: 10px 18px; }`,h:`<button>Press and hold</button>`,nt:1},
+{n:':first-child and :last-child',m:'The first or last tag inside its parent.',s:'li:first-child { }',c:`li:first-child { color: crimson; } li:last-child { color: seagreen; }`,h:`<ul><li>First</li><li>Middle</li><li>Last</li></ul>`,nt:1},
+{n:':nth-child()',m:'Pick by number: 2, odd, even, 3n.',s:'tr:nth-child(even) { }',c:`li:nth-child(odd) { background: #dbe8ff; }`,h:`<ul><li>1</li><li>2</li><li>3</li><li>4</li></ul>`,nt:1},
+{n:':not()',m:'Everything except this.',s:'li:not(.skip) { }',c:`li:not(.skip) { color: crimson; }`,h:`<ul><li>A</li><li class="skip">B (skip)</li><li>C</li></ul>`,nt:1},
+{n:':checked and :disabled',m:'State of form inputs.',s:'input:checked + label { }',c:`input:checked + label { color: seagreen; font-weight: bold; } button:disabled { opacity: .4; }`,h:`<input type="checkbox" id="c"><label for="c">Tick me</label><br><button disabled>Disabled</button>`,nt:1},
+{n:'a:visited, a:link',m:'Link states.',s:'a:visited { color: purple; }',c:`a:link { color: royalblue; } a:visited { color: purple; }`,h:`<a href="#x">A link</a>`,nt:1}
+]},
+{t:'Pseudo-elements',d:'A part of a tag, written with two colons.',items:[
+{n:'::before',m:'Adds content before a tag.',s:'p::before { content: ">> "; }',c:`p::before { content: ">> "; color: crimson; }`,h:`<p>Hello</p>`,nt:1},
+{n:'::after',m:'Adds content after a tag.',s:'a::after { content: " >"; }',c:`a::after { content: " >"; }`,h:`<a href="#">Read more</a>`,nt:1},
+{n:'::first-letter',m:'The first letter (drop cap).',s:'p::first-letter { font-size: 2em; }',c:`p::first-letter { font-size: 2.4em; color: crimson; float: left; margin-right: 4px; }`,h:`<p>Once upon a time there was a little web page.</p>`,nt:1},
+{n:'::first-line',m:'The first line of text.',s:'p::first-line { }',c:`p { width: 180px; } p::first-line { font-weight: bold; }`,h:`<p>The first line is bold when the text wraps to more lines.</p>`,nt:1},
+{n:'::placeholder',m:'Style the hint text in inputs.',s:'input::placeholder { color: red; }',c:`input::placeholder { color: crimson; }`,h:`<input placeholder="Type here">`,nt:1},
+{n:'::selection',m:'The highlighted text color.',s:'::selection { background: gold; }',c:`::selection { background: gold; color: black; }`,h:`<p>Select this text with the mouse.</p>`,nt:1}
+]},
+{t:'Transitions and animations',items:[
+{n:'transition',m:'Smooth change instead of a jump.',s:'transition: background .3s;',c:`div { width: 120px; padding: 12px; background: #dbe8ff; transition: background .4s, transform .4s; } div:hover { background: #fde68a; transform: scale(1.1); }`,h:`<div>Hover me</div>`,nt:1},
+{n:'transform: translate',m:'Move a tag without changing the layout.',s:'transform: translateX(30px);',c:`div { width: 80px; padding: 8px; background: #dbe8ff; transform: translate(40px, 10px); }`,h:`<div>Moved</div>`,nt:1},
+{n:'transform: rotate',m:'Turn a tag.',s:'transform: rotate(10deg);',c:`div { width: 100px; padding: 8px; margin: 14px; background: #dbe8ff; transform: rotate(10deg); }`,h:`<div>Tilted</div>`,nt:1},
+{n:'transform: scale',m:'Make it bigger or smaller.',s:'transform: scale(1.3);',c:`div { width: 80px; padding: 8px; margin: 14px; background: #dbe8ff; transform: scale(1.3); }`,h:`<div>Scaled</div>`,nt:1},
+{n:'@keyframes and animation',m:'Name an animation, then use it.',s:'@keyframes spin {...} animation: spin 2s infinite;',c:`@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } } .dot { width: 40px; height: 40px; margin: 20px; border-radius: 50%; background: tomato; animation: pulse 1.2s infinite; }`,h:`<div class="dot"></div>`,nt:1},
+{n:'animation properties',m:'duration, delay, timing-function, iteration-count, direction, fill-mode.',s:'animation: slide 1s ease-in-out 0s infinite alternate;',c:`@keyframes slide { from { margin-left: 0; } to { margin-left: 140px; } } .box { width: 40px; height: 40px; background: royalblue; animation: slide 1s ease-in-out infinite alternate; }`,h:`<div class="box"></div>`,nt:1},
+{n:'Spinner',m:'A rotating loader.',s:'animation: spin 1s linear infinite;',c:`@keyframes spin { to { transform: rotate(360deg); } } .s { width: 40px; height: 40px; margin: 14px; border: 5px solid #dbe8ff; border-top-color: royalblue; border-radius: 50%; animation: spin 1s linear infinite; }`,h:`<div class="s"></div>`,nt:1}
+]},
+{t:'CSS variables',items:[
+{n:'Define a variable',m:'Names start with two dashes. Put them in :root.',s:':root { --main: #2563eb; }',c:`:root { --main: #2563eb; } h2 { color: var(--main); }`,h:`<h2>Uses --main</h2>`,nt:1},
+{n:'Use var()',m:'Read the variable. Change it once and everything changes.',s:'color: var(--main);',c:`:root { --main: crimson; } h2 { color: var(--main); } button { background: var(--main); color: white; border: 0; padding: 8px 14px; }`,h:`<h2>Title</h2><button>Button</button>`,nt:1},
+{n:'Fallback value',m:'The second value is used if the variable is missing.',s:'color: var(--x, gray);',c:`p { color: var(--missing, seagreen); }`,h:`<p>Uses the fallback</p>`,nt:1},
+{n:'Override in one place',m:'A variable can have a different value inside one tag.',s:'.dark { --bg: #0f172a; }',c:`:root { --bg: #fff; --fg: #000; } .box { background: var(--bg); color: var(--fg); padding: 10px; border: 1px solid gray; } .dark { --bg: #0f172a; --fg: #fff; }`,h:`<div class="box">Light</div><div class="box dark">Dark</div>`,nt:1},
+{n:'Spacing and font variables',m:'Keep sizes the same everywhere.',s:'--space: 16px; padding: var(--space);',c:`:root { --space: 20px; } div { padding: var(--space); background: #dbe8ff; margin-bottom: var(--space); }`,h:`<div>One</div><div>Two</div>`,nt:1}
+]},
+{t:'Hover effects',d:'Ready ideas that combine :hover with transition.',items:[
+{n:'Button color change',m:'Darker color on hover.',s:'button:hover { background: darkblue; }',c:`button { padding: 10px 20px; border: 0; border-radius: 8px; background: #2563eb; color: white; transition: background .3s; } button:hover { background: #1e3a8a; }`,h:`<button>Hover</button>`,nt:1},
+{n:'Card lift',m:'The card rises and the shadow grows.',s:'.card:hover { transform: translateY(-6px); }',c:`.card { width: 140px; padding: 16px; margin: 14px; background: white; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.15); transition: .3s; } .card:hover { transform: translateY(-6px); box-shadow: 0 14px 24px rgba(0,0,0,.2); }`,h:`<div class="card">Hover me</div>`,nt:1},
+{n:'Image zoom',m:'The picture grows inside its frame.',s:'img:hover { transform: scale(1.15); }',c:`.f { width: 140px; height: 90px; overflow: hidden; border-radius: 10px; } .f div { height: 100%; background: linear-gradient(135deg,#f97316,#db2777); transition: transform .4s; } .f:hover div { transform: scale(1.3); }`,h:`<div class="f"><div></div></div>`,nt:1},
+{n:'Underline grow',m:'A line grows under a link.',s:'a::after { width: 0; } a:hover::after { width: 100%; }',c:`a { position: relative; text-decoration: none; color: royalblue; font-size: 20px; } a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: currentColor; transition: width .3s; } a:hover::after { width: 100%; }`,h:`<a href="#">Hover me</a>`,nt:1},
+{n:'Show on hover',m:'Hidden text appears on hover.',s:'.tip { opacity: 0 } .b:hover .tip { opacity: 1 }',c:`.tip { opacity: 0; transition: opacity .3s; } .b:hover .tip { opacity: 1; }`,h:`<div class="b">Hover this line <span class="tip">(a surprise)</span></div>`,nt:1},
+{n:'Icon rotate',m:'Turn an arrow on hover.',s:'.arrow:hover { transform: rotate(90deg); }',c:`.arrow { display: inline-block; font-size: 30px; transition: transform .3s; } .arrow:hover { transform: rotate(90deg); }`,h:`<span class="arrow">&gt;</span>`,nt:1}
+]},
+{t:'Filters and effects',items:[
+{n:'filter: blur',m:'Blur a tag.',s:'filter: blur(3px);',c:`.b { width:90px; height:50px; background:linear-gradient(135deg,#f97316,#db2777); filter: blur(4px); }`,h:`<div class="b"></div>`,nt:1},
+{n:'filter: grayscale',m:'Remove the color.',s:'filter: grayscale(100%);',c:`.b { width:90px; height:50px; background:linear-gradient(135deg,#f97316,#db2777); filter: grayscale(100%); }`,h:`<div class="b"></div>`,nt:1},
+{n:'filter: brightness and contrast',m:'Lighter, darker, stronger.',s:'filter: brightness(1.3) contrast(1.2);',c:`.b { width:90px; height:50px; background:linear-gradient(135deg,#f97316,#db2777); filter: brightness(1.4); }`,h:`<div class="b"></div>`,nt:1},
+{n:'backdrop-filter',m:'Blur what is behind a see-through box (glass effect).',s:'backdrop-filter: blur(6px);',c:`.w { height:90px; background:linear-gradient(135deg,#f97316,#2563eb); display:grid; place-items:center; } .g { padding:12px 22px; background: rgba(255,255,255,.3); backdrop-filter: blur(6px); border-radius:10px; color:white; }`,h:`<div class="w"><div class="g">Glass</div></div>`,nt:1},
+{n:'object-fit',m:'How a picture fills its box: cover, contain.',s:'object-fit: cover;',c:`img { width: 120px; height: 60px; object-fit: cover; }`,h:`<img alt="demo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f97316'/%3E%3Cstop offset='1' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23g)'/%3E%3C/svg%3E">`,nt:1},
+{n:'aspect-ratio',m:'Keep a shape, for example 16 to 9 or a square.',s:'aspect-ratio: 16 / 9;',c:`div { width: 70%; aspect-ratio: 16 / 9; background: #dbe8ff; }`,h:`<div>16:9</div>`,nt:1},
+{n:'clip-path',m:'Cut a shape out of a tag.',s:'clip-path: circle(50%);',c:`div { width: 90px; height: 90px; background: tomato; clip-path: circle(50%); }`,h:`<div></div>`,nt:1}
+]},
+{t:'How CSS decides',d:'When two rules disagree, one must win.',items:[
+{n:'Order (last wins)',m:'If two rules are equally strong, the later one wins.',s:'p { color: red; } p { color: blue; }',c:`p { color: crimson; } p { color: royalblue; }`,h:`<p>Which color?</p>`,nt:1},
+{n:'Specificity',m:'id beats class beats tag, no matter the order.',s:'#a > .a > a',c:`#t { color: crimson; } .c { color: royalblue; } p { color: seagreen; }`,h:`<p id="t" class="c">The id wins</p>`,nt:1},
+{n:'!important',m:'Forces a rule to win. Use only as the last choice.',s:'color: red !important;',c:`p { color: crimson !important; } #t { color: royalblue; }`,h:`<p id="t">Important wins</p>`,nt:1},
+{n:'Inheritance',m:'Children copy some properties (color, font) from the parent.',s:'body { color: gray; }',c:`div { color: seagreen; font-style: italic; }`,h:`<div>Parent <p>A child paragraph inherits</p></div>`,nt:1},
+{n:'inherit, initial',m:'Force a value from the parent, or the default.',s:'border: inherit; color: initial;',c:`.p { color: crimson; } .p span { color: inherit; } .q { color: initial; }`,h:`<div class="p"><span>Inherit</span> <span class="q">Initial</span></div>`,nt:1}
+]}
+);
+
+REF.js.push(
+{t:'Pop-ups and console',items:[
+{n:'alert()',m:'Shows a pop-up message.',s:'alert("Hello");',j:`alert("Hello Sah");`},
+{n:'prompt()',m:'Asks the user to type something. Returns a string.',s:'let name = prompt("Your name?");',j:`let name = prompt("Your name?");
+console.log("Hi " + name);`},
+{n:'confirm()',m:'A yes/no question. Returns true or false.',s:'confirm("Sure?");',j:`let ok = confirm("Delete this?");
+console.log(ok);`,nt:1},
+{n:'console.log()',m:'Prints to the console.',s:'console.log("Hello", 5);',j:`console.log("Hello", 5);
+console.log([1, 2, 3]);`},
+{n:'console.warn() and console.error()',m:'Yellow warning and red error messages.',s:'console.warn("careful"); console.error("bad");',j:`console.warn("careful");
+console.error("something broke");`,nt:1},
+{n:'console.table()',m:'Show a list or object as a table (in the real console).',s:'console.table(data);',j:`console.log("Open real DevTools to see a table for:");
+console.log(JSON.stringify([{n:"Sah"},{n:"Jack"}]));`,nt:1},
+{n:'document.write()',m:'Writes onto the page while it loads. Only for tests.',s:'document.write("Hi");',j:`document.write("Written by JavaScript");`,ht:70,nt:1}
+]},
+{t:'Variables',items:[
+{n:'let',m:'A variable whose value can change.',s:'let score = 0;',j:`let score = 0;
+score = 5;
+console.log(score);`},
+{n:'const',m:'A variable that never changes.',s:'const name = "Sah";',j:`const name = "Sah";
+console.log(name);
+// name = "Jack";  would be an error`},
+{n:'var',m:'The old way. Avoid it in new code.',s:'var x = 1;',j:`var x = 1;
+console.log(x);`,nt:1},
+{n:'Naming rules',m:'Letters, digits, _ and $. No spaces. Not starting with a digit. Use camelCase.',s:'let userAge = 12;',j:`let userAge = 12;
+let first_name = "Sah";
+console.log(userAge, first_name);`},
+{n:'Change a value (+=, ++)',m:'Short ways to update.',s:'score += 5;  count++;',j:`let score = 10;
+score += 5;
+score++;
+console.log(score);`},
+{n:'Template literal',m:'Put variables inside text with backticks and ${ }.',s:'`Hello ${name}`',j:`let name = "Sah";
+let age = 30;
+console.log(\`\${name} is \${age} years old\`);`,nt:1}
+]},
+{t:'Data types',items:[
+{n:'String',m:'Text in quotes.',s:'"Sah"  \'Jack\'',j:`let a = "Sah";
+console.log(typeof a);`},
+{n:'Number',m:'Whole or decimal numbers.',s:'12   3.5',j:`let n = 3.5;
+console.log(typeof n);`},
+{n:'Boolean',m:'true or false.',s:'true  false',j:`let ok = true;
+console.log(typeof ok);`},
+{n:'typeof',m:'Tells the type of a value.',s:'typeof value',j:`console.log(typeof "hi", typeof 5, typeof true);`},
+{n:'undefined and null',m:'undefined: no value yet. null: empty on purpose.',s:'let x;  let y = null;',j:`let x;
+console.log(x);
+let y = null;
+console.log(y);`,nt:1},
+{n:'Convert text to number',m:'Number() or parseInt(). Needed for prompt answers.',s:'Number("12")',j:`let t = "12";
+console.log(t + 1);
+console.log(Number(t) + 1);`,nt:1},
+{n:'Convert to text',m:'String() or toString().',s:'String(12)',j:`let n = 12;
+console.log(typeof String(n));`,nt:1},
+{n:'NaN',m:'"Not a Number": a failed math result.',s:'Number("abc")',j:`console.log(Number("abc"));
+console.log(isNaN(Number("abc")));`,nt:1}
+]},
+{t:'Operators',items:[
+{n:'+ - * /',m:'Add, subtract, multiply, divide.',s:'5 + 2',j:`console.log(5 + 2, 5 - 2, 5 * 2, 5 / 2);`},
+{n:'% (remainder)',m:'What is left after dividing.',s:'7 % 2',j:`console.log(7 % 2);
+console.log(8 % 2);`},
+{n:'** (power)',m:'2 to the power of 3.',s:'2 ** 3',j:`console.log(2 ** 3);`},
+{n:'Join text with +',m:'Concatenation.',s:'"a" + "b"',j:`console.log("Hello " + "Sah");`},
+{n:'=== and !==',m:'Equal and not equal (use three signs).',s:'a === b',j:`console.log(5 === 5, 5 === "5", 5 !== 6);`},
+{n:'> < >= <=',m:'Bigger, smaller, bigger or equal, smaller or equal.',s:'a >= b',j:`console.log(5 > 3, 5 < 3, 5 >= 5, 5 <= 4);`},
+{n:'&& || !',m:'and, or, not.',s:'a && b   a || b   !a',j:`console.log(true && false, true || false, !true);`},
+{n:'Ternary ? :',m:'A short if/else that gives a value.',s:'age >= 18 ? "adult" : "child"',j:`let age = 12;
+console.log(age >= 18 ? "adult" : "child");`,nt:1}
+]},
+{t:'if / else',items:[
+{n:'if',m:'Run code only when the condition is true.',s:'if (x > 5) { ... }',j:`let x = 8;
+if (x > 5) {
+  console.log("big");
+}`},
+{n:'if / else',m:'Two choices.',s:'if (..) { } else { }',j:`let age = 12;
+if (age >= 18) {
+  console.log("adult");
+} else {
+  console.log("child");
+}`},
+{n:'else if',m:'Many choices.',s:'if (..) {} else if (..) {} else {}',j:`let score = 75;
+if (score >= 90) { console.log("A"); }
+else if (score >= 70) { console.log("B"); }
+else { console.log("C"); }`},
+{n:'if with && and ||',m:'Combine conditions.',s:'if (a && b) { }',j:`let user = "Sah", pass = "123";
+if (user === "Sah" && pass === "123") {
+  console.log("Welcome");
+} else {
+  console.log("Wrong");
+}`},
+{n:'switch',m:'Many exact choices for one value.',s:'switch (x) { case 1: ... break; default: ... }',j:`let day = "Sat";
+switch (day) {
+  case "Sat":
+  case "Sun":
+    console.log("Weekend");
+    break;
+  default:
+    console.log("Weekday");
+}`,nt:1}
+]},
+{t:'Functions',items:[
+{n:'Define and call',m:'Define once, call many times.',s:'function hi() { ... }  hi();',j:`function hi() {
+  console.log("Hi Sah");
+}
+hi();
+hi();`},
+{n:'Parameters',m:'Inputs for the function.',s:'function hi(name) { }',j:`function hi(name) {
+  console.log("Hi " + name);
+}
+hi("Sah");
+hi("Jack");`},
+{n:'return',m:'Send a result back.',s:'return a + b;',j:`function add(a, b) {
+  return a + b;
+}
+let total = add(3, 4);
+console.log(total);`},
+{n:'Default parameter',m:'A backup value when none is given.',s:'function hi(name = "friend")',j:`function hi(name = "friend") {
+  console.log("Hi " + name);
+}
+hi();
+hi("Sah");`,nt:1},
+{n:'Arrow function',m:'A shorter way to write a function.',s:'const add = (a, b) => a + b;',j:`const add = (a, b) => a + b;
+console.log(add(2, 3));`,nt:1},
+{n:'Function expression',m:'A function saved in a variable.',s:'const f = function () { };',j:`const hi = function () {
+  console.log("Hi");
+};
+hi();`,nt:1},
+{n:'Scope',m:'A variable made inside a function stays inside it.',s:'function f() { let x = 1; }',j:`function f() {
+  let inside = 1;
+  console.log(inside);
+}
+f();
+console.log(typeof inside);`,nt:1}
+]},
+{t:'Events',items:[
+{n:'click',m:'When something is clicked.',s:'btn.addEventListener("click", fn);',h:`<button id="btn">Click</button> <span id="o"></span>`,j:`document.getElementById("btn").addEventListener("click", function () {
+  document.getElementById("o").textContent = "Clicked!";
+});`},
+{n:'onclick attribute',m:'The short way inside the HTML tag.',s:'<button onclick="fn()">',h:`<button onclick="hi()">Say hi</button> <span id="o"></span>`,j:`function hi() { document.getElementById("o").textContent = "Hi Sah"; }`},
+{n:'input event',m:'Runs on every key typed.',s:'input.addEventListener("input", fn);',h:`<input id="i" placeholder="type"> <span id="o"></span>`,j:`document.getElementById("i").addEventListener("input", function (e) {
+  document.getElementById("o").textContent = e.target.value;
+});`,nt:1},
+{n:'mouseover and mouseout',m:'When the mouse enters or leaves.',s:'el.addEventListener("mouseover", fn);',h:`<div id="d" style="padding:12px;background:#dbe8ff">Move the mouse here</div>`,j:`const d = document.getElementById("d");
+d.addEventListener("mouseover", () => d.style.background = "gold");
+d.addEventListener("mouseout", () => d.style.background = "#dbe8ff");`,nt:1},
+{n:'keydown',m:'When a key is pressed.',s:'document.addEventListener("keydown", fn);',h:`<p>Click here, then press a key: <b id="o"></b></p>`,j:`document.addEventListener("keydown", function (e) {
+  document.getElementById("o").textContent = e.key;
+});`,nt:1},
+{n:'submit',m:'When a form is sent. preventDefault stops the page reload.',s:'form.addEventListener("submit", e => e.preventDefault());',h:`<form id="f"><input id="n" value="Sah"> <button>Send</button></form> <p id="o"></p>`,j:`document.getElementById("f").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("o").textContent = "Sent " + document.getElementById("n").value;
+});`,nt:1}
+]},
+{t:'DOM',items:[
+{n:'getElementById',m:'Find one tag by its id.',s:'document.getElementById("id")',h:`<p id="p">Old</p>`,j:`let p = document.getElementById("p");
+p.textContent = "New";`},
+{n:'querySelector',m:'Find the first tag by any CSS selector.',s:'document.querySelector(".card")',h:`<p class="a">One</p><p class="a">Two</p>`,j:`document.querySelector(".a").style.color = "crimson";`,nt:1},
+{n:'querySelectorAll',m:'Find all matching tags (a list).',s:'document.querySelectorAll("p")',h:`<p>One</p><p>Two</p><p>Three</p>`,j:`document.querySelectorAll("p").forEach(function (p) {
+  p.style.color = "seagreen";
+});`,nt:1},
+{n:'textContent',m:'Read or change the text.',s:'el.textContent = "Hi";',h:`<h3 id="t">Old</h3>`,j:`document.getElementById("t").textContent = "Hello Jack";`},
+{n:'innerHTML',m:'Change the text and the HTML inside.',s:'el.innerHTML = "<b>Hi</b>";',h:`<p id="t">Old</p>`,j:`document.getElementById("t").innerHTML = "Hello <b>Sah</b>";`,nt:1},
+{n:'style',m:'Change one CSS property.',s:'el.style.color = "red";',h:`<p id="t">Style me</p>`,j:`let t = document.getElementById("t");
+t.style.color = "crimson";
+t.style.fontSize = "28px";`},
+{n:'classList.add / remove / toggle',m:'Change the class of a tag.',s:'el.classList.toggle("on");',c:`.on { background: gold; padding: 8px; }`,h:`<p id="t">Toggle me</p>`,j:`document.getElementById("t").classList.toggle("on");`,nt:1},
+{n:'getAttribute / setAttribute',m:'Read or change an attribute such as src or href.',s:'el.setAttribute("href", "...")',h:`<a id="a" href="#">A link</a>`,j:`let a = document.getElementById("a");
+a.setAttribute("href", "https://example.com");
+console.log(a.getAttribute("href"));`,nt:1},
+{n:'input.value',m:'The text inside an input.',s:'input.value',h:`<input id="i" value="Sah">`,j:`console.log(document.getElementById("i").value);`},
+{n:'createElement and append',m:'Make a new tag and add it to the page.',s:'document.createElement("li"); ul.append(li);',h:`<ul id="u"><li>First</li></ul>`,j:`let li = document.createElement("li");
+li.textContent = "Added by JavaScript";
+document.getElementById("u").append(li);`,nt:1},
+{n:'remove()',m:'Delete a tag from the page.',s:'el.remove();',h:`<p id="p">Delete me</p><p>Stay</p>`,j:`document.getElementById("p").remove();`,nt:1}
+]},
+{t:'Strings',items:[
+{n:'length',m:'Number of characters.',s:'"Sah".length',j:`console.log("Hello".length);`,nt:1},
+{n:'toUpperCase / toLowerCase',m:'Change the case.',s:'text.toUpperCase()',j:`console.log("Sah".toUpperCase(), "SAH".toLowerCase());`,nt:1},
+{n:'trim()',m:'Remove spaces at the start and end.',s:'text.trim()',j:`console.log("[" + "  Sah  ".trim() + "]");`,nt:1},
+{n:'includes()',m:'Does the text contain this?',s:'text.includes("a")',j:`console.log("Sah Doh".includes("Doh"));`,nt:1},
+{n:'slice()',m:'Cut part of a text.',s:'text.slice(0, 3)',j:`console.log("JavaScript".slice(0, 4));`,nt:1},
+{n:'replace()',m:'Replace the first match.',s:'text.replace("a", "o")',j:`console.log("I like cats".replace("cats", "dogs"));`,nt:1},
+{n:'split() and join()',m:'Text to list, and list to text.',s:'"a,b".split(",")',j:`let list = "red,green,blue".split(",");
+console.log(list);
+console.log(list.join(" - "));`,nt:1}
+]},
+{t:'Arrays (lists)',items:[
+{n:'Make an array',m:'A list in square brackets. Index starts at 0.',s:'let a = ["a", "b"];  a[0]',j:`let friends = ["Jack", "Sah", "Mia"];
+console.log(friends[0]);`,nt:1},
+{n:'length',m:'How many items.',s:'a.length',j:`console.log(["a", "b", "c"].length);`,nt:1},
+{n:'push and pop',m:'Add to the end, remove from the end.',s:'a.push("x"); a.pop();',j:`let a = ["a", "b"];
+a.push("c");
+console.log(a);
+a.pop();
+console.log(a);`,nt:1},
+{n:'shift and unshift',m:'Remove or add at the start.',s:'a.shift(); a.unshift("x");',j:`let a = ["a", "b"];
+a.unshift("z");
+console.log(a);
+a.shift();
+console.log(a);`,nt:1},
+{n:'includes and indexOf',m:'Is it in the list? Where?',s:'a.includes("b")',j:`let a = ["a", "b", "c"];
+console.log(a.includes("b"), a.indexOf("c"));`,nt:1},
+{n:'forEach',m:'Do something for every item.',s:'a.forEach(function (x) { })',j:`["Sah", "Jack"].forEach(function (name) {
+  console.log("Hi " + name);
+});`,nt:1},
+{n:'map and filter',m:'map makes a new list. filter keeps some items.',s:'a.map(x => x * 2)',j:`let n = [1, 2, 3, 4];
+console.log(n.map(x => x * 2));
+console.log(n.filter(x => x > 2));`,nt:1}
+]},
+{t:'Loops',items:[
+{n:'for loop',m:'Repeat a set number of times.',s:'for (let i = 0; i < 5; i++) { }',j:`for (let i = 1; i <= 5; i++) {
+  console.log("Round " + i);
+}`,nt:1},
+{n:'while loop',m:'Repeat while a condition is true.',s:'while (cond) { }',j:`let n = 3;
+while (n > 0) {
+  console.log(n);
+  n--;
+}`,nt:1},
+{n:'for...of',m:'Go through the items of a list.',s:'for (const x of list) { }',j:`for (const name of ["Sah", "Jack"]) {
+  console.log(name);
+}`,nt:1},
+{n:'break and continue',m:'Stop the loop, or skip one round.',s:'break;  continue;',j:`for (let i = 1; i <= 5; i++) {
+  if (i === 2) continue;
+  if (i === 4) break;
+  console.log(i);
+}`,nt:1}
+]},
+{t:'Objects',items:[
+{n:'Make an object',m:'Keys and values in curly brackets.',s:'let p = { name: "Sah", age: 30 };',j:`let person = { name: "Sah", age: 30 };
+console.log(person);`,nt:1},
+{n:'Read a property',m:'Use a dot or square brackets.',s:'p.name   p["name"]',j:`let p = { name: "Sah", age: 30 };
+console.log(p.name, p["age"]);`,nt:1},
+{n:'Change and add',m:'Assign a new value.',s:'p.age = 31; p.city = "Bangkok";',j:`let p = { name: "Sah" };
+p.age = 31;
+p.city = "Bangkok";
+console.log(p);`,nt:1},
+{n:'Method',m:'A function inside an object.',s:'{ hi() { } }',j:`let p = { name: "Sah", hi() { console.log("Hi, I am " + this.name); } };
+p.hi();`,nt:1},
+{n:'Array of objects',m:'A list of records.',s:'[{...}, {...}]',j:`let list = [{ n: "Sah" }, { n: "Jack" }];
+list.forEach(p => console.log(p.n));`,nt:1},
+{n:'JSON.stringify / parse',m:'Object to text, and back.',s:'JSON.stringify(obj)',j:`let t = JSON.stringify({ a: 1 });
+console.log(t);
+console.log(JSON.parse(t).a);`,nt:1}
+]},
+{t:'Math and numbers',items:[
+{n:'Math.round, floor, ceil',m:'Round to a whole number.',s:'Math.round(2.6)',j:`console.log(Math.round(2.6), Math.floor(2.6), Math.ceil(2.1));`,nt:1},
+{n:'Math.random',m:'A random number from 0 up to (not including) 1.',s:'Math.random()',j:`console.log(Math.floor(Math.random() * 6) + 1);`,nt:1},
+{n:'Math.max and Math.min',m:'Biggest and smallest.',s:'Math.max(1, 5, 3)',j:`console.log(Math.max(1, 5, 3), Math.min(1, 5, 3));`,nt:1},
+{n:'Math.abs and Math.sqrt',m:'No minus sign, and square root.',s:'Math.abs(-4)',j:`console.log(Math.abs(-4), Math.sqrt(16));`,nt:1},
+{n:'toFixed()',m:'Fix the number of decimals (returns text).',s:'(3.14159).toFixed(2)',j:`console.log((3.14159).toFixed(2));`,nt:1},
+{n:'Random whole number in a range',m:'A small recipe you will use a lot.',s:'Math.floor(Math.random() * (max - min + 1)) + min',j:`let min = 1, max = 10;
+console.log(Math.floor(Math.random() * (max - min + 1)) + min);`,nt:1}
+]},
+{t:'Timers',items:[
+{n:'setTimeout',m:'Run code once after some time (milliseconds).',s:'setTimeout(fn, 1000);',j:`console.log("start");
+setTimeout(function () { console.log("1 second later"); }, 1000);`,nt:1},
+{n:'setInterval',m:'Run code again and again.',s:'setInterval(fn, 1000);',h:`<b id="o">0</b>`,j:`let n = 0;
+let id = setInterval(function () {
+  n++;
+  document.getElementById("o").textContent = n;
+  if (n === 5) clearInterval(id);
+}, 500);`,nt:1},
+{n:'Date and time',m:'The current date and time.',s:'new Date()',j:`let d = new Date();
+console.log(d.getFullYear());`,nt:1}
+]}
+);
+
+
+</script>
+<script>(function(){
+function E(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function S(c,t){return t===''?'':'<span class="'+c+'">'+E(t)+'</span>'}
+function tok(code,re,fn){var out='',m;re.lastIndex=0;while((m=re.exec(code))){if(m[0]==='')break;out+=fn(m)}return out}
+/* ---------- JavaScript ---------- */
+var JSK=/^(let|const|var|function|new|this|typeof|class|extends|of|in|true|false|null|undefined|async|await|void|delete|instanceof)$/;
+var JSC=/^(if|else|for|while|do|switch|case|break|continue|default|return|try|catch|finally|throw)$/;
+function js(code){
+  var re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\[\s\S])*`)|(\b\d+\.?\d*\b)|([A-Za-z_$][\w$]*)|([\s\S])/g;
+  return tok(code,re,function(m){
+    if(m[1])return S('t-com',m[1]);
+    if(m[2])return S('t-str',m[2]);
+    if(m[3])return S('t-num',m[3]);
+    if(m[4]){var w=m[4];
+      if(JSC.test(w))return S('t-ctl',w);
+      if(JSK.test(w))return S('t-kw',w);
+      if(/^\s*\(/.test(code.slice(re.lastIndex,re.lastIndex+30)))return S('t-fn',w);
+      return S('t-var',w);}
+    return E(m[5]);
+  });
+}
+/* ---------- CSS ---------- */
+var CSSV=/(\/\*[\s\S]*?\*\/)|(url\()("[^"]*"|'[^']*'|[^)]*)(\))|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(#[0-9a-fA-F]{3,8}\b)|(-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|%|vh|vw|vmin|vmax|deg|fr|ms|s|ch)?)|(--[\w-]+)|([a-zA-Z-]+)(?=\()|(!important)|([a-zA-Z-]+)|([\s\S])/g;
+function cssVal(v){
+  return tok(v,CSSV,function(m){
+    if(m[1])return S('t-com',m[1]);
+    if(m[2])return S('t-fn','url')+'('+S('t-str',m[3])+')';
+    if(m[5])return S('t-str',m[5]);
+    if(m[6])return S('t-num',m[6]);
+    if(m[7])return S('t-num',m[7]);
+    if(m[8])return S('t-var',m[8]);
+    if(m[9])return S('t-fn',m[9]);
+    if(m[10])return S('t-kw',m[10]);
+    if(m[11])return S('t-kwv',m[11]);
+    return E(m[12]);
+  });
+}
+function cssProp(p){var l=p.match(/^\s*/)[0];return E(l)+S('t-prop',p.trim())+E(p.slice(l.length+p.trim().length))}
+function cssDecl(chunk){
+  var parts=chunk.split(/(\/\*[\s\S]*?\*\/)/),out='',seen=false;
+  parts.forEach(function(p,i){
+    if(i%2){out+=S('t-com',p);return}
+    if(seen){out+=cssVal(p);return}
+    var ci=p.indexOf(':');
+    if(ci<0){out+=E(p);return}
+    out+=cssProp(p.slice(0,ci))+':'+cssVal(p.slice(ci+1));seen=true;
+  });
+  return out;
+}
+function cssSel(t){
+  var re=/(\/\*[\s\S]*?\*\/)|(@[\w-]+)|(\([^)]*\))|(\[[^\]]*\]|::?[\w-]+(?:\([^)]*\))?|[.#]?[\w-]+|\*)|([\s\S])/g;
+  return tok(t,re,function(m){
+    if(m[1])return S('t-com',m[1]);
+    if(m[2])return S('t-at',m[2]);
+    if(m[3])return '('+cssDecl(m[3].slice(1,-1))+')';
+    if(m[4]){return /^@/.test(t.trim())?(/^\d/.test(m[4])?S('t-num',m[4]):E(m[4])):S('t-sel',m[4])}
+    return E(m[5]);
+  });
+}
+function css(code){
+  var out='',start=0,q=null,par=0,n=code.length;
+  for(var i=0;i<n;i++){
+    var ch=code.charAt(i);
+    if(q){if(ch==='\\')i++;else if(ch===q)q=null;continue}
+    if(ch==='"'||ch==="'"){q=ch;continue}
+    if(ch==='/'&&code.charAt(i+1)==='*'){var e=code.indexOf('*/',i+2);i=e<0?n:e+1;continue}
+    if(ch==='(')par++;else if(ch===')')par=Math.max(0,par-1);
+    if(par===0&&(ch==='{'||ch==='}'||ch===';')){
+      var chunk=code.slice(start,i);
+      out+=(ch==='{'?cssSel(chunk):cssDecl(chunk))+E(ch);start=i+1;
+    }
+  }
+  return out+cssDecl(code.slice(start));
+}
+/* ---------- HTML ---------- */
+function tag(t){
+  if(/^<!/.test(t)&&!/^<!--/.test(t))return S('t-kw',t);
+  var m=t.match(/^(<\/?)([\w:-]+)([\s\S]*?)(\/?>?)$/);
+  if(!m)return E(t);
+  var attrs=tok(m[3],/([\w:@.-]+)(\s*=\s*)("[^"]*"|'[^']*'|[^\s"'>]+)|([\w:@.-]+)|([\s\S])/g,function(a){
+    if(a[1])return S('t-attr',a[1])+E(a[2])+S('t-val',a[3]);
+    if(a[4])return S('t-attr',a[4]);
+    return E(a[5]);
+  });
+  return S('t-pun',m[1])+S('t-tag',m[2])+attrs+S('t-pun',m[4]);
+}
+function html(code){
+  var re=/(<!--[\s\S]*?-->)|(<(style|script)\b[^>]*>)([\s\S]*?)(<\/\3\s*>)|(<!?\/?[A-Za-z][^>]*>?)|([^<]+|<)/gi;
+  return tok(code,re,function(m){
+    if(m[1])return S('t-com',m[1]);
+    if(m[2])return tag(m[2])+(m[3].toLowerCase()==='style'?css(m[4]):js(m[4]))+tag(m[5]);
+    if(m[6])return tag(m[6]);
+    return E(m[7]);
+  });
+}
+function guess(c){
+  if(/^\s*</.test(c))return 'html';
+  if(/\b(let|const|var|function|console\.|alert\(|prompt\(|confirm\(|document\.|typeof|Math\.|addEventListener|JSON\.|Number\(|String\()|=>|&&|\|\||\b(if|for|while|switch)\s*\(/.test(c))return 'js';
+  if(/\{|@|^\s*[\w-]+\s*:\s/m.test(c))return 'css';
+  return 'js';
+}
+window.HL=function(code,lang){
+  lang=lang||guess(code);
+  return lang==='html'?html(code):lang==='css'?css(code):js(code);
+};
+})();
+
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var strip=function(h){return String(h).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ')};
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+/* ---------- data helpers ---------- */
+var REFTABS=[['html','HTML','HTML cheat sheet'],['css','CSS','CSS cheat sheet'],['js','JavaScript','JavaScript cheat sheet'],['all','All','Every item in one list']];
+function fmtCss(c){
+  var out='',depth=0,i,ch,q=null,par=0,ind=function(){return new Array(depth+1).join('  ')};
+  c=c.trim();
+  for(i=0;i<c.length;i++){
+    ch=c.charAt(i);
+    if(q){out+=ch;if(ch==='\\'){out+=c.charAt(++i)}else if(ch===q)q=null;continue}
+    if(ch==='"'||ch==="'"){q=ch;out+=ch;continue}
+    if(ch==='/'&&c.charAt(i+1)==='*'){var e=c.indexOf('*/',i+2);e=e<0?c.length-2:e;out+=c.slice(i,e+2);i=e+1;continue}
+    if(ch==='(')par++;else if(ch===')')par--;
+    if(par>0){out+=ch;continue}
+    if(ch==='{'){out=out.replace(/\s+$/,'')+' {\n';depth++;out+=ind();while(/\s/.test(c.charAt(i+1)))i++;continue}
+    if(ch==='}'){depth=Math.max(0,depth-1);out=out.replace(/\s+$/,'')+'\n'+ind()+'}\n'+ind();while(/\s/.test(c.charAt(i+1)))i++;continue}
+    if(ch===';'){out+=';\n'+ind();while(/\s/.test(c.charAt(i+1)))i++;continue}
+    out+=ch;
+  }
+  return out.replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();
+}
+function compose(it){
+  if(it.t!=null)return it.t.replace(/^\n/,'');
+  var s='';
+  if(it.c)s+='<style>\n'+fmtCss(it.c)+'\n</style>\n';
+  if(it.h)s+=it.h.trim()+'\n';
+  if(it.j)s+='<script>\n'+it.j.trim()+'\n<\/script>';
+  return s.trim();
+}
+var allItems=[];
+['html','css','js'].forEach(function(k){
+  (window.REF[k]||[]).forEach(function(g,gi){g.items.forEach(function(it){it._tab=k;it._g=gi+1;it._gt=g.t;allItems.push(it)})});
+});
+var allTopics=[];
+window.LESSONS.forEach(function(L){L.topics.forEach(function(t,i){t._L=L.n;t._i=i;allTopics.push(t)})});
+/* ---------- Try box ---------- */
+var tryCount=0;window.__TRY={};
+var observer=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){observer.unobserve(e.target);e.target.__run&&e.target.__run()}})},{rootMargin:'400px'}):null;
+function tryBox(code,o){
+  o=o||{};var id='t'+(++tryCount);
+  var st=window.__TRY[id]={logs:[],ran:0};
+  var box=el('div','try');box.id=id;
+  var usesPrompt=/prompt\s*\(/.test(code);
+  var bar=el('div','bar','<b>'+(o.title||'Try it')+'</b>');
+  var pa;if(usesPrompt){pa=el('input','pa');pa.placeholder='prompt answer';pa.title='What prompt() will answer';bar.appendChild(el('span','small muted','prompt answer:'));bar.appendChild(pa)}
+  var run=el('button','btn sm','Run'),reset=el('button','btn sm ghost','Reset'),copy=el('button','btn sm ghost','Copy');
+  bar.appendChild(run);bar.appendChild(reset);bar.appendChild(copy);box.appendChild(bar);
+  var ta=el('textarea');ta.spellcheck=false;ta.value=code;
+  var ed=el('div','ed'),gut=el('div','gut'),eb=el('div','edbody'),hl=el('pre','hl');var hlc=el('code');hl.appendChild(hlc);
+  eb.appendChild(hl);eb.appendChild(ta);ed.appendChild(gut);ed.appendChild(eb);var split=el('div','split');split.appendChild(ed);box.appendChild(split);
+  function sync(){
+    var v=ta.value,n=v.split('\n').length;
+    hlc.innerHTML=HL(v,'html')+'\n';
+    var g='';for(var i=1;i<=n;i++)g+=i+'\n';gut.textContent=g;
+    ta.style.height=(n*21+20)+'px';
+  }
+  ta.addEventListener('input',sync);
+  ta.addEventListener('scroll',function(){hlc.style.transform='translateX('+(-ta.scrollLeft)+'px)'});
+  sync();
+  var res=el('div','res','<div class="hint">Result (drag the bottom-right corner to resize)</div>');
+  var pv=el('div','pv');if(o.h)pv.style.height=o.h+'px';
+  var con=el('div','con');
+  res.appendChild(pv);res.appendChild(con);split.appendChild(res);
+  var frame=null;
+  function addLog(type,text){st.logs.push({type:type,text:text});con.style.display='block';var d=el('div',type);var k=el('span','k',type==='log'?'>':type);d.appendChild(k);d.appendChild(document.createTextNode(text));con.appendChild(d);con.scrollTop=con.scrollHeight}
+  function doRun(){
+    st.ran++;st.logs.length=0;con.innerHTML='';con.style.display='none';
+    var src=ta.value;
+    var pre='<script>window.__PA='+JSON.stringify(pa?pa.value:'')+';(function(){var ID='+JSON.stringify(id)+';function s(t,x){try{parent.postMessage({__try:1,id:ID,type:t,text:x},"*")}catch(e){}}function f(a){return Array.prototype.map.call(a,function(v){if(typeof v==="object"&&v!==null){try{return JSON.stringify(v)}catch(e){return String(v)}}return String(v)}).join(" ")}["log","info","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){s(k==="info"?"log":k,f(arguments));try{o.apply(console,arguments)}catch(e){}}});window.alert=function(m){s("alert",String(m))};window.confirm=function(m){s("confirm",String(m));return true};window.prompt=function(m,d){var a=(window.__PA!==""&&window.__PA!==undefined)?window.__PA:((d!==undefined&&d!=="")?d:"Sah");s("prompt",String(m)+"  =>  "+a);return a};window.addEventListener("error",function(e){s("error",e.message)})})();<\/script>';
+    var base='<style>body{font-family:Calibri,Arial,sans-serif;margin:8px;color:#1e293b}</style>';
+    var doc;
+    if(/<html[\s>]/i.test(src)){doc=/<head[^>]*>/i.test(src)?src.replace(/<head[^>]*>/i,function(m){return m+pre}):src.replace(/<html[^>]*>/i,function(m){return m+'<head>'+pre+'</head>'})}
+    else doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+pre+base+'</head><body>'+src+'</body></html>';
+    var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.name=id;f.title='Result';f.srcdoc=doc;
+    pv.innerHTML='';pv.appendChild(f);frame=f;
+  }
+  box.__frameWin=function(){return frame&&frame.contentWindow};
+  box.__addLog=addLog;
+  run.onclick=doRun;
+  reset.onclick=function(){ta.value=code;sync();doRun()};
+  copy.onclick=function(){try{navigator.clipboard.writeText(ta.value).catch(function(){})}catch(e){ta.select();try{document.execCommand('copy')}catch(_){}};copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy'},1200)};
+  ta.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){e.preventDefault();var s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'  '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+2;sync()}
+    else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();doRun()}
+  });
+  box.__run=doRun;
+  if(observer)observer.observe(box);else setTimeout(doRun,0);
+  return box;
+}
+window.addEventListener('message',function(ev){
+  var d=ev.data;if(!d||!d.__try)return;
+  var b=document.getElementById(d.id);if(b&&b.__addLog)b.__addLog(d.type,d.text);
+});
+/* ---------- pages ---------- */
+var app=document.getElementById('app');
+var refQ='';var mode='all';
+function seg(onchange){var d=el('div','seg');[['all','All'],['taught','Taught'],['nt','Not taught yet']].forEach(function(m){var b=el('button',m[0]===mode?'on':'',m[1]);b.type='button';b.onclick=function(){mode=m[0];d.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');onchange()};d.appendChild(b)});return d}
+var modeOk=function(nt){return mode==='all'||(mode==='nt'?!!nt:!nt)};
+function route(){
+  var h=location.hash.replace(/^#/,'');var m;
+  app.innerHTML='';
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.remove('on')});
+  var on=function(n){var a=document.querySelector('nav a[data-n="'+n+'"]');a&&a.classList.add('on')};
+  if((m=h.match(/^lesson-(\d+)$/))){on('home');pageLesson(+m[1])}
+  else if((m=h.match(/^topic-(\d+)-(.+)$/))){on('home');pageTopic(+m[1],m[2])}
+  else if((m=h.match(/^ref-(\w+)$/))){on('ref');var q=refQ;refQ='';pageRef(m[1],q)}
+  else{on('home');pageHome()}
+  window.scrollTo(0,0);
+}
+function goRef(tab,q){refQ=q||'';if(location.hash==='#ref-'+tab)route();else location.hash='#ref-'+tab}
+function pageHome(){
+  var w=el('div');
+  w.innerHTML='<h1>Frontend Development by SD</h1><p class="lead">Learn HTML, CSS and JavaScript step by step. Read a little, try the code, then try again.</p>';
+  var s=el('div','search');var inp=el('input');inp.type='search';inp.placeholder='Search lessons and cheat sheets (for example: border, flex, if, function)';inp.id='homeSearch';s.appendChild(inp);w.appendChild(s);
+  var segH=seg(function(){inp.dispatchEvent(new Event('input'))});w.appendChild(segH);
+  var results=el('div','res-list');var main=el('div');
+  w.appendChild(results);w.appendChild(main);
+  var m='<h2>Lessons</h2><div class="grid">';
+  window.LESSONS.forEach(function(L){
+    m+='<a class="card" href="#lesson-'+L.n+'"><div class="cardhead"><span class="num">'+L.n+'</span><h3>'+L.title+'</h3></div><div class="muted">'+L.blurb+'</div><div class="small muted" style="margin-top:8px">'+L.topics.length+' topics</div></a>';
+  });
+  m+='</div><h2>Quick Reference</h2><p class="muted" style="margin-top:-4px">Cheat sheets in numbered topics. Every item has its own Try it box.</p><div class="grid">';
+  var cnt={};allItems.forEach(function(i){cnt[i._tab]=(cnt[i._tab]||0)+1});
+  [['html','HTML cheat sheet','Page structure, text, links, lists, tables, forms'],['css','CSS cheat sheet','Selectors, colors, box model, flex, grid, animation'],['js','JavaScript cheat sheet','Variables, operators, if/else, functions, events, DOM'],['all','All items','One flat list of everything, with search']].forEach(function(r){
+    var n=r[0]==='all'?allItems.length:cnt[r[0]];
+    m+='<a class="card" href="#ref-'+r[0]+'"><div class="cardhead"><h3>'+r[1]+'</h3><span class="tag cnt">'+n+' items</span></div><div class="muted">'+r[2]+'</div></a>';
+  });
+  m+='</div>';main.innerHTML=m;app.appendChild(w);
+  results.addEventListener('click',function(e){var a=e.target.closest('a[data-q]');if(a){e.preventDefault();goRef('all',a.getAttribute('data-q'))}});
+  inp.addEventListener('input',function(){
+    var q=inp.value.trim().toLowerCase();results.innerHTML='';
+    if(!q&&mode==='all'){main.style.display='';return}
+    main.style.display='none';
+    var hits=[],words=q.split(/\s+/);
+    var test=function(txt){txt=txt.toLowerCase();return words.every(function(w){return txt.indexOf(w)>=0})};
+    if(mode!=='nt')allTopics.forEach(function(t){if(test(t.t+' '+(t.kw||'')+' '+strip((t.p||[]).join(' '))))hits.push('<a href="#topic-'+t._L+'-'+t.id+'"><b>'+t.t+'</b> <small>Lesson '+t._L+'</small></a>')});
+    var ri=[];allItems.forEach(function(it){if(modeOk(it.nt)&&test(it.n+' '+it.m+' '+(it.s||'')+' '+(it.kw||'')))ri.push('<a href="#ref-all" data-q="'+esc(it.n).replace(/"/g,'&quot;')+'"><b>'+esc(it.n)+'</b> <small>'+(it.nt?'not taught yet - ':'taught - ')+it._tab.toUpperCase()+' cheat sheet - '+esc(it._gt)+'</small><br><small>'+esc(it.m)+'</small></a>')});
+    results.innerHTML='<h2>Lessons ('+hits.length+')</h2>'+(hits.join('')||'<p class="muted">No lesson topic found.</p>')+'<h2>Cheat sheet items ('+ri.length+')</h2>'+(ri.slice(0,40).join('')||'<p class="muted">No item found.</p>')+(ri.length>40?'<p class="muted">Showing the first 40. Open the cheat sheet and use its search box to see more.</p>':'');
+  });
+}
+function pageLesson(n){
+  var L=window.LESSONS.filter(function(x){return x.n===n})[0];if(!L){location.hash='#';return}
+  var w=el('div');
+  w.innerHTML='<div class="crumbs"><a href="#">Home</a> / Lesson '+L.n+'</div><h1>Lesson '+L.n+' - '+L.title+'</h1><p class="lead">'+L.blurb+'</p>';
+  var cur=null,list=null,k=0;
+  L.topics.forEach(function(t){
+    k++;
+    if(t.sec!==cur){cur=t.sec;if(cur){w.appendChild(el('div','sec',cur))}list=el('div','topiclist');w.appendChild(list)}
+    var a=el('a','card','<div class="t-row"><span class="num">'+k+'</span><div><h3 style="margin:0">'+t.t+'</h3><div class="small muted">'+(t.sub||'')+'</div></div></div>');
+    a.href='#topic-'+L.n+'-'+t.id;list.appendChild(a);
+  });
+  app.appendChild(w);
+}
+function pageTopic(n,id){
+  var L=window.LESSONS.filter(function(x){return x.n===n})[0];if(!L){location.hash='#';return}
+  var idx=-1;L.topics.forEach(function(t,i){if(t.id===id)idx=i});if(idx<0){location.hash='#lesson-'+n;return}
+  var t=L.topics[idx];
+  var w=el('div');
+  w.innerHTML='<div class="crumbs"><a href="#">Home</a> / <a href="#lesson-'+n+'">Lesson '+n+' - '+L.title+'</a></div><h1>'+t.t+'</h1>';
+  var pg=el('div','page');
+  (t.p||[]).forEach(function(x){pg.appendChild(/^\s*<(ul|ol|table|div|h3)/.test(x)?el('div',null,x):el('p',null,x))});
+  if(t.code){pg.appendChild(el('div','label','Key code'));pg.appendChild(el('pre','code vsc',HL(t.code)))}
+  if(t.try){pg.appendChild(el('div','label','Try it yourself'));pg.appendChild(tryBox(t.try,{h:t.h}))}
+  if(t.try2){pg.appendChild(tryBox(t.try2,{h:t.h,title:'Try it (more)'}))}
+  if(t.tips&&t.tips.length){pg.appendChild(el('div','tip','<b class="h">Tips and tricks</b><ul>'+t.tips.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'))}
+  if(t.links&&t.links.length){pg.appendChild(el('div','label','Read more'));pg.appendChild(el('div','links',t.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join('')))}
+  w.appendChild(pg);
+  var nv=el('div','nav2');
+  var pr=L.topics[idx-1],nx=L.topics[idx+1];
+  nv.appendChild(pr?Object.assign(el('a','btn ghost','Back: '+pr.t),{href:'#topic-'+n+'-'+pr.id}):el('span'));
+  nv.appendChild(nx?Object.assign(el('a','btn','Next: '+nx.t),{href:'#topic-'+n+'-'+nx.id}):Object.assign(el('a','btn ghost','Back to Lesson '+n),{href:'#lesson-'+n}));
+  w.appendChild(nv);app.appendChild(w);
+}
+function itemCard(it,showTag){
+  var c=el('div','card item');
+  c.innerHTML='<h3>'+esc(it.n)+(it.nt?'<span class="tag nt">not taught yet</span>':'<span class="tag ok">taught</span>')+(showTag?'<span class="tag cnt">'+it._tab.toUpperCase()+'</span>':'')+'</h3><div class="muted">'+esc(it.m)+'</div>'+(it.s?'<pre class="code syn vsc">'+HL(it.s)+'</pre>':'');
+  c.appendChild(tryBox(compose(it),{h:it.ht||((it.j&&!it.h&&!it.c)?50:0)}));
+  c._nt=!!it.nt;c._key=(it.n+' '+it.m+' '+(it.s||'')+' '+(it.kw||'')+' '+(it._gt||'')).toLowerCase();
+  return c;
+}
+function pageRef(tab,q){
+  if(!REFTABS.some(function(r){return r[0]===tab}))tab='css';
+  var w=el('div');
+  var tabs=el('div','tabs');REFTABS.forEach(function(r){tabs.appendChild(Object.assign(el('a',r[0]===tab?'on':'',r[1]),{href:'#ref-'+r[0]}))});
+  w.innerHTML='<h1>Quick Reference</h1><p class="lead">'+REFTABS.filter(function(r){return r[0]===tab})[0][2]+'. Change the code in any box, then press Run.</p>';
+  w.appendChild(tabs);
+  var s=el('div','search');var inp=el('input');inp.type='search';inp.placeholder='Search this cheat sheet (for example: shadow, grid, form)';inp.id='refSearch';inp.value=q||'';s.appendChild(inp);w.appendChild(s);
+  w.appendChild(seg(function(){filter()}));
+  var info=el('div','muted small');w.appendChild(info);
+  var body=el('div');w.appendChild(body);
+  var blocks=[];
+  if(tab==='all'){
+    var g=el('div','refgrid');body.appendChild(g);
+    allItems.forEach(function(it){var c=itemCard(it,true);g.appendChild(c);blocks.push({card:c,grp:null})});
+  }else{
+    var gs=window.REF[tab];
+    var pills=el('div','pillrow');gs.forEach(function(gr,i){pills.appendChild(Object.assign(el('a','pill',(i+1)+'. '+gr.t),{href:'#ref-'+tab,onclick:function(e){e.preventDefault();var t=document.getElementById('g'+tab+i);t&&t.scrollIntoView({behavior:'smooth'})}}))});
+    body.appendChild(pills);
+    gs.forEach(function(gr,i){
+      var sec=el('div');var head=el('div','group','<span class="num">'+(i+1)+'</span><h2>'+esc(gr.t)+'</h2>');head.id='g'+tab+i;sec.appendChild(head);
+      if(gr.d)sec.appendChild(el('p','muted',gr.d));
+      var grid=el('div','refgrid');sec.appendChild(grid);body.appendChild(sec);
+      var cards=[];gr.items.forEach(function(it){var c=itemCard(it,false);grid.appendChild(c);cards.push(c)});
+      blocks.push({sec:sec,cards:cards});
+    });
+  }
+  function filter(){
+    var qq=inp.value.trim().toLowerCase(),words=qq.split(/\s+/).filter(Boolean),shown=0,total=0;
+    var ok=function(c){return modeOk(c._nt)&&words.every(function(x){return c._key.indexOf(x)>=0})};
+    if(tab==='all'){blocks.forEach(function(b){total++;var v=ok(b.card);b.card.style.display=v?'':'none';if(v)shown++})}
+    else blocks.forEach(function(b){var any=false;b.cards.forEach(function(c){total++;var v=ok(c);c.style.display=v?'':'none';if(v){any=true;shown++}});b.sec.style.display=any?'':'none'});
+    info.textContent=(words.length||mode!=='all')?(shown+' of '+total+' items match'):(total+' items');
+  }
+  inp.addEventListener('input',filter);filter();
+  app.appendChild(w);
+}
+var tb=document.getElementById('themeBtn');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);if(tb)tb.textContent='Code colors: '+(t==='dark'?'Dark':'Light');try{localStorage.setItem('sdTheme',t)}catch(e){}}
+var st='light';try{st=localStorage.getItem('sdTheme')||'light'}catch(e){}
+setTheme(st==='dark'?'dark':'light');
+if(tb)tb.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
+window.addEventListener('hashchange',route);
+route();
+window.__site={allItems:allItems,allTopics:allTopics,compose:compose};
+})();
+</script>
+</body></html>
