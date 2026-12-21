@@ -1,1 +1,0 @@
-# frontend-dev-by-sd
